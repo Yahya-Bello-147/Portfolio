@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yahya Bello · Data Analyst</title>
+<meta name="description" content="Yahya Bello, Data Analyst et Power BI Developer. Disponible en CDI dès septembre 2027, en France et dans les pays du Golfe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, précis, professionnel ; un analyste qui montre des preuves.
+   IDEA: le portfolio se lit comme un tableau de bord de salle de contrôle.
+   PICTURE: un panneau de lecture avec les vrais chiffres de ses projets.
+   COLOUR and TYPE: acier #d5dbe0, noir, blanc, rouge alarme #e8251a ; Inter Tight + Inter.
+   LAYOUT: un grand panneau dominant, puis des bandes fines empilées. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#1f2327);--ink:light-dark(#0d0f11,#eef1f3);
+ --soft:light-dark(#4a535b,#a3adb5);--line:light-dark(#b9c2c9,#30363c);--red:#e8251a;--deep:light-dark(#0d0f11,#0b0d0f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+nav b{font-family:"Inter Tight";font-size:17px;margin-right:auto}
+nav b i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;font-style:normal}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:10px 0}nav a:hover{opacity:1}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,60px)}
+.role{font-size:clamp(19px,2vw,23px);font-weight:600;margin:14px 0 18px}
+.lead{color:var(--soft);font-size:17px;max-width:34em;margin:0 0 24px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.facts li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,nav a:focus-visible,.links a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* readout panel */
+.board{background:var(--deep);color:#eef1f3;border-radius:14px;padding:clamp(18px,2.4vw,28px);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.board-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a3adb5;margin-bottom:16px}
+.live{display:flex;align-items:center;gap:8px}.live i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:end;padding-bottom:18px;border-bottom:1px solid #30363c}
+.big strong{font-family:"Inter Tight";font-size:clamp(56px,7vw,88px);line-height:.9;color:#fff}
+.big span{color:#a3adb5;font-size:14px}
+.big span b{color:#fff;display:block;font-size:15px}
+.bars{margin:18px 0 6px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:13px;color:#a3adb5}
+.bar div{height:12px;background:#2a2f34;border-radius:3px;overflow:hidden}
+.bar div i{display:block;height:100%;background:#eef1f3;border-radius:3px}
+.bar.hot div i{background:var(--red)}
+.bar em{font-style:normal;text-align:right;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.tile{background:#1f2327;border-radius:8px;padding:12px}
+.tile strong{display:block;font-family:"Inter Tight";font-size:26px;color:#fff;white-space:nowrap}
+.tile span{font-size:12.5px;color:#a3adb5;line-height:1.35;display:block}
+.src{font-size:12.5px;color:#8a949c;margin-top:12px}
+/* sections */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}
+.head h2{font-size:clamp(30px,3.6vw,44px)}
+.head p{color:var(--soft);margin:0;max-width:30em}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);background:var(--panel);border-radius:14px;padding:clamp(18px,2.6vw,32px);margin-bottom:20px;border:1px solid var(--line)}
+.proj img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.proj .tag{font-size:13px;color:var(--soft);font-weight:600;margin-bottom:6px}
+.proj h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
+.proj dl{margin:0;display:grid;gap:12px}
+.proj dt{font-weight:600;font-size:14px}
+.proj dd{margin:2px 0 0;color:var(--soft)}
+.res{border-left:3px solid var(--red);padding-left:12px}
+.res dd{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tools li{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 9px}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px}
+.links a{font-weight:600;text-underline-offset:4px}
+.noimg{display:grid;place-items:center;min-height:220px;border-radius:8px;background:var(--deep);color:#a3adb5;text-align:center;padding:24px;font-size:14px}
+.noimg strong{display:block;font-family:"Inter Tight";color:#fff;font-size:22px;margin-bottom:6px}
+.flow{align-self:start;background:var(--deep);color:#eef1f3;border-radius:10px;padding:20px}
+.flow-t{margin:0 0 14px;font-family:"Inter Tight";font-weight:600;font-size:18px}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:f}
+.flow li{counter-increment:f;background:#1f2327;border-radius:8px;padding:10px 12px;font-size:13.5px;color:#a3adb5;line-height:1.35}
+.flow li b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
+.flow li b::before{content:counter(f) ". ";color:#8a949c}
+.flow li.me{background:#eef1f3;color:#4a535b}.flow li.me b{color:#0d0f11}
+.flow li.end{background:var(--red);color:#fff}.flow li.end b{color:#fff}.flow li.end b::before{color:#fff}
+.mail{font-size:clamp(18px,2.4vw,24px);font-weight:600;color:#fff;margin:0 0 20px;overflow-wrap:anywhere}
+.todo{font-weight:600;color:#fff;background:rgba(232,37,26,.25);display:inline-block;padding:6px 12px;border-radius:6px}
+.crit{display:grid;gap:12px}
+.cr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13.5px;color:#a3adb5}
+.cr div{height:12px;background:#2a2f34;border-radius:3px;overflow:hidden}.cr div i{display:block;height:100%;background:#eef1f3}
+.cr:first-child div i{background:var(--red)}
+.cr em{font-style:normal;color:#fff;text-align:right;white-space:nowrap}
+.flow-n{margin:16px 0 0;font-size:12.5px;color:#8a949c}
+@media(max-width:520px){.cr{grid-template-columns:minmax(0,1fr) 3em}.cr span{grid-column:1/-1}}
+/* parcours + skills */
+.band.alt{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.cols h3{font-size:22px;margin-bottom:14px}
+.line{list-style:none;margin:0;padding:0}
+.line li{padding:14px 0;border-top:1px solid var(--line)}
+.line b{display:block}.line li{font-size:16px}.line span{color:var(--soft);font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.sk h3{font-size:18px;margin-bottom:10px}
+.sk p{margin:0;color:var(--soft);font-size:15px}
+footer{background:var(--deep);color:#eef1f3}
+footer h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}
+footer p{color:#a3adb5;max-width:36em}
+footer .btn{border-color:#eef1f3;color:#eef1f3}footer .btn.main{background:#eef1f3;color:#0d0f11}
+footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
+@media(max-width:900px){.hero,.proj,.cols{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}nav a{display:none}}
+@media(max-width:520px){.skills,.tiles,.big{grid-template-columns:minmax(0,1fr)}.board-top{flex-wrap:wrap;gap:6px}.bar{grid-template-columns:minmax(0,1fr) 3.2em}.bar span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live i{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><i></i>Yahya Bello</b><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+ <div>
+  <h1>Je transforme vos données en décisions.</h1>
+  <p class="role">Data Analyst · Power BI Developer</p>
+  <p class="lead">Je construis des tableaux de bord, j'automatise les rapports et je crée des agents IA utiles pour de vraies entreprises.</p>
+  <ul class="facts">
+   <li>CDI dès septembre 2027</li><li>Toute la France et pays du Golfe</li><li>Certifié Microsoft Power BI</li><li>FR · EN C1 · ES · AR</li>
+  </ul>
+  <div class="btns"><a class="btn main" href="#projets">Voir mes projets</a><a class="btn" href="#contact">Me contacter</a></div>
+ </div>
+ <div class="board" aria-label="Chiffres réels de mes projets">
+  <div class="board-top"><span>Mes projets en chiffres</span><span class="live"><i></i>Données réelles</span></div>
+  <div class="big"><strong>135</strong><span><b>tests automatiques</b>vérifient CampusLink à chaque changement, en ligne depuis le 1er octobre 2026</span></div>
+  <div class="tiles">
+   <div class="tile"><strong>6</strong><span>campus reliés par CampusLink</span></div>
+   <div class="tile"><strong>2</strong><span>IA cadrées dans CampusLink</span></div>
+   <div class="tile"><strong>0</strong><span>clé secrète dans le code</span></div>
+   <div class="tile"><strong>8</strong><span>étapes dans l'agent Rebond</span></div>
+   <div class="tile"><strong>0 €</strong><span>d'outils par mois pour Rebond</span></div>
+   <div class="tile"><strong>3</strong><span>semaines pour lancer Rebond</span></div>
+  </div>
+  <p class="src">Sources : dépôts GitHub et dossiers de projet.</p>
+ </div>
+</div></header>
+
+<section class="band" id="projets"><div class="wrap">
+ <div class="head"><h2>Mes projets</h2><p>Pour chaque projet : le problème, ce que j'ai construit, les outils et le résultat.</p></div>
+
+ <article class="proj">
+  <div>
+   <p class="tag">Agent IA · Projet IA WEEK pour une vraie entreprise</p>
+   <h3>Rebond : un agent qui relance les clients au bon moment</h3>
+   <dl>
+    <div><dt>Le problème</dt><dd>Beaucoup de clients ne rachètent pas l'année suivante. Souvent, personne ne les a relancés au bon moment.</dd></div>
+    <div><dt>Ce que j'ai construit</dt><dd>Chaque lundi, l'agent lit les ventes HubSpot, calcule un score de risque, écrit une relance adaptée et la propose à l'équipe. Rien ne part sans son accord. Ensuite, il lit les réponses et les range.</dd></div>
+    <div><dt>Outils</dt><dd><ul class="tools"><li>Python</li><li>SQL</li><li>Supabase</li><li>Next.js</li><li>HubSpot API</li><li>Gmail</li><li>Resend</li><li>Vercel</li></ul></dd></div>
+    <div class="res"><dt>Résultat</dt><dd>Un agent prêt à l'emploi : chaque raison du score est affichée, et l'humain décide toujours. 0 € d'outils par mois, 3 semaines pour démarrer.</dd></div>
+   </dl>
+   <div class="links"><a href="https://biped-lemon.vercel.app/">Voir le site</a><a href="https://github.com/Yahya-Bello-147/biped">Voir le code sur GitHub</a></div>
+  </div>
+  <div class="flow" aria-label="Le parcours de Rebond chaque semaine">
+   <p class="flow-t">Le parcours de Rebond, chaque semaine</p>
+   <ol>
+    <li><b>Il lit</b>Ventes et échanges HubSpot</li>
+    <li><b>Il analyse</b>Score de risque par règles</li>
+    <li><b>Il écrit</b>Une relance adaptée au client</li>
+    <li class="me"><b>L'équipe valide</b>En un clic, ou rejette</li>
+    <li><b>Il envoie</b>E-mail et tâche HubSpot</li>
+    <li><b>Il lit la réponse</b>Chaque matin</li>
+    <li><b>Il range</b>Oui, plus tard, non, silence</li>
+    <li class="end"><b>Il compte</b>Les clients revenus</li>
+   </ol>
+  </div>
+ </article>
+
+ <article class="proj">
+  <div>
+   <p class="tag">Application web avec IA · Projet Vibe Coding, Master 2</p>
+   <h3>CampusLink : trouver la bonne personne sur son campus</h3>
+   <dl>
+    <div><dt>Le problème</dt><dd>Les étudiants s'entraident sur un canal Teams. Les demandes se perdent, on ne sait pas qui sait faire quoi, et il faut montrer ses coordonnées à tout le monde.</dd></div>
+    <div><dt>Ce que j'ai construit</dt><dd>Une plateforme d'entraide pour 6 campus. Une IA lit le CV et propose les compétences, l'étudiant valide. Une 2e IA repère un numéro caché dans une annonce. Les coordonnées restent cachées jusqu'à l'accord.</dd></div>
+    <div><dt>Outils</dt><dd><ul class="tools"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Gemini</li><li>Claude Code</li><li>Brevo</li><li>Vercel</li></ul></dd></div>
+    <div class="res"><dt>Résultat</dt><dd>En ligne depuis le 1er octobre 2026. 135 tests automatiques, 0 clé secrète dans le code, règles de sécurité protégées dans la base.</dd></div>
+   </dl>
+   <div class="links"><a href="https://entraide-campus-eight.vercel.app/">Voir le site</a><a href="https://github.com/Yahya-Bello-147/entraide-campus">Voir le code sur GitHub</a></div>
+  </div>
+  <img src="images/campuslink.png" alt="CampusLink : trouver, comprendre, protéger. 8 catégories, 6 campus ESP" width="1200" height="675" loading="lazy">
+ </article>
+
+ <article class="proj">
+  <div>
+   <p class="tag">Data et IA · Projet personnel</p>
+   <h3>Market Report : un rapport de marché en quelques minutes</h3>
+   <dl>
+    <div><dt>Le problème</dt><dd>Faire une étude de marché à l'export prend des jours : chercher les chiffres, faire les graphiques, écrire l'analyse.</dd></div>
+    <div><dt>Ce que j'ai construit</dt><dd>Une application web. On choisit un secteur et des pays. Elle lit les données publiques UN Comtrade, l'IA écrit l'analyse, puis elle crée un rapport PDF et un fichier Excel de 5 onglets. Un 2e module classe les pays selon 5 critères pour trouver les meilleures opportunités.</dd></div>
+    <div><dt>Outils</dt><dd><ul class="tools"><li>Python</li><li>Flask</li><li>pandas</li><li>API UN Comtrade</li><li>API Banque mondiale</li><li>API Claude</li><li>matplotlib</li><li>WeasyPrint</li><li>openpyxl</li></ul></dd></div>
+    <div class="res"><dt>Résultat</dt><dd>Le parcours complet marche de bout en bout : formulaire, vraies données, texte IA, graphiques, PDF et Excel. Si une source ne répond pas, le rapport se génère quand même.</dd></div>
+   </dl>
+   <div class="links"><a href="https://market-report-app.onrender.com/">Voir le site</a></div>
+  </div>
+  <div class="flow" aria-label="Les 5 critères du classement des pays">
+   <p class="flow-t">Comment je classe les pays</p>
+   <div class="crit">
+    <div class="cr"><span>Taille du marché</span><div><i style="width:100%"></i></div><em>25 %</em></div>
+    <div class="cr"><span>Croissance sur 5 ans</span><div><i style="width:80%"></i></div><em>20 %</em></div>
+    <div class="cr"><span>Ouverture à la concurrence</span><div><i style="width:80%"></i></div><em>20 %</em></div>
+    <div class="cr"><span>Santé économique (PIB)</span><div><i style="width:80%"></i></div><em>20 %</em></div>
+    <div class="cr"><span>Dynamique récente</span><div><i style="width:60%"></i></div><em>15 %</em></div>
+   </div>
+   <p class="flow-n">Sources publiques : UN Comtrade et Banque mondiale. Concurrence mesurée par l'indice HHI.</p>
+  </div>
+ </article>
+
+ <article class="proj">
+  <div>
+   <p class="tag">Power BI · Nidec Power / Leroy-Somer</p>
+   <h3>Automatisation des rapports Power BI</h3>
+   <dl>
+    <div><dt>Le problème</dt><dd>L'équipe Marketing Stratégique a besoin de chiffres marché et de prévisions fiables, sans refaire les rapports à la main.</dd></div>
+    <div><dt>Ce que j'ai construit</dt><dd>Des rapports Power BI automatisés, des projets d'analyse de marché et de prévision.</dd></div>
+    <div><dt>Outils</dt><dd><ul class="tools"><li>Power BI</li><li>Power Automate</li><li>Excel</li><li>SQL</li></ul></dd></div>
+       </dl>
+  </div>
+  <div class="noimg"><div><strong>Projet en entreprise</strong>Les données sont confidentielles : pas de capture publique.</div></div>
+ </article>
+</div></section>
+
+<section class="band alt" id="parcours"><div class="wrap">
+ <div class="head"><h2>Mon parcours</h2></div>
+ <div class="cols">
+  <div><h3>Expérience</h3><ul class="line">
+   <li><b>Data Analyst · Nidec Power / Leroy-Somer</b><span>Angoulême · depuis septembre 2025 · Marketing Stratégique</span></li>
+   <li><b>Data Analyst · NTT Data Ltd</b></li>
+   <li><b>Data Analyst · Consolidated Service</b></li>
+  </ul></div>
+  <div><h3>Formation</h3><ul class="line">
+   <li><b>Master Data Marketing · ESD Bordeaux</b><span>Bordeaux</span></li>
+   <li><b>M1 Data Science · Université de Caen Normandie</b><span>Caen</span></li>
+   <li><b>Licence informatique et ingénierie</b></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="competences"><div class="wrap">
+ <div class="head"><h2>Mes compétences</h2></div>
+ <div class="skills">
+  <div class="sk"><h3>Data et BI</h3><p>Power BI (certifié Microsoft), Excel, SQL, Python, Snowflake</p></div>
+  <div class="sk"><h3>Automatisation</h3><p>Power Automate, Power Apps, Dynamics 365</p></div>
+  <div class="sk"><h3>IA</h3><p>Agents IA, Claude, Google AI (Gemini)</p></div>
+  <div class="sk"><h3>Cloud et méthode</h3><p>AWS (S3), Supabase, Vercel, GitHub, Agile</p></div>
+ </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+ <h2>Travaillons ensemble.</h2>
+ <p>Je cherche un CDI de Data Analyst ou Power BI Developer à partir de septembre 2027, partout en France et dans les pays du Golfe. Permis B.</p>
+ <p class="mail">yahyabello321@gmail.com</p>
+ <div class="btns"><a class="btn main" href="mailto:yahyabello321@gmail.com">M'écrire</a><a class="btn" href="https://www.linkedin.com/in/yahya-bello-">LinkedIn</a><a class="btn" href="https://github.com/Yahya-Bello-147">GitHub</a></div>
+ <small>© 2026 Yahya Bello</small>
+</div></footer>
+</body>
+</html>
