@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Café Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Mise en page : barre du haut en pilules (filtre), titre + bouton noir,
+     4 cartes indicateurs, graphique (2 col.) | anneau des stocks, alertes | tableau (2 col.), note. */
+  :root {
+    --bg: #ebebeb; --card: #ffffff; --soft: #f3f3f3; --line: #e6e6e6; --track: #efefef;
+    --text: #141414; --muted: #7a7a7a; --ink: #141414; --on-ink: #ffffff;
+    --vert: #22a83a; --vert-bg: #e3f6e6;
+    --bleu: #2f7cf6; --bleu-bg: #e3edfe;
+    --rose: #ef4b8e; --rose-bg: #fde6ef;
+    --orange: #f26a2e; --orange-bg: #fdeae1;
+    --al: #e2363d; --al-bg: #fde4e4; --ok: #1f9a36; --ok-bg: #e3f6e6;
+    --hachure: rgba(255,255,255,.35); --shadow: 0 1px 2px rgba(0,0,0,.04);
+    color-scheme: light;
+    --ui: "Manrope", "Segoe UI", "Helvetica Neue", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { background: var(--bg); }
+  body { margin: 0; font-family: var(--ui); color: var(--text); font-size: 14px; line-height: 1.45; }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
+
+  .page { max-width: 1280px; margin: 0 auto; padding-block: 18px 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 16px; }
+
+  /* Barre du haut */
+  .topbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; background: var(--card); border-radius: 999px; padding: 8px; box-shadow: var(--shadow); }
+  .logo { display: inline-flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 999px; padding: 7px 16px 7px 8px; font-weight: 800; font-size: 1.02rem; justify-self: start; }
+  .logo svg { color: var(--ink); }
+  .pilules { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .pilule { border: 0; background: var(--soft); color: var(--text); border-radius: 999px; padding: 8px 18px; font-size: .86rem; }
+  .pilule:hover { background: var(--line); }
+  .pilule[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); font-weight: 600; }
+  .topbar-droite { justify-self: end; font-size: .78rem; color: var(--muted); padding-right: 14px; }
+
+  /* Titre */
+  .titre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; padding: 6px 4px 0; }
+  .titre h1 { margin: 0; font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.05rem); letter-spacing: -.02em; }
+  .titre p { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
+  .btn-noir { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: var(--ink); color: var(--on-ink); padding: 11px 20px; font-weight: 600; font-size: .88rem; }
+  .btn-noir:hover { opacity: .88; }
+
+  /* Filtre de stock */
+  .actions-titre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .segment { display: inline-flex; align-items: center; gap: 4px; background: var(--card); border-radius: 999px; padding: 5px; box-shadow: var(--shadow); }
+  .segment-lib { font-size: .78rem; color: var(--muted); padding: 0 6px 0 10px; }
+  .seg { border: 0; background: transparent; color: var(--text); border-radius: 999px; padding: 7px 14px; font-size: .84rem; display: inline-flex; align-items: center; gap: 6px; }
+  .seg { white-space: nowrap; }
+  @media (max-width: 480px) { .segment { width: 100%; justify-content: space-between; } .seg { padding: 7px 9px; font-size: .8rem; } .segment-lib { padding: 0 2px 0 6px; } }
+  .seg:hover { background: var(--soft); }
+  .seg i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .seg[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); font-weight: 600; }
+  .seg .nb { font-size: .74rem; opacity: .7; font-variant-numeric: tabular-nums; }
+
+  /* Cartes */
+  .carte { background: var(--card); border-radius: 22px; padding: 18px 20px; box-shadow: var(--shadow); min-width: 0; }
+  .carte-tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .carte-tete h2 { margin: 0; font-size: 1.05rem; font-weight: 500; }
+  .pill-gris { display: inline-flex; align-items: center; gap: 6px; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: .76rem; color: var(--text); }
+  button.pill-gris:hover { background: var(--line); }
+
+  /* Indicateurs */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .kpi { display: grid; gap: 12px; }
+  .kpi-haut { display: flex; align-items: center; gap: 12px; }
+  .icone { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .icone span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #ffffff; }
+  .i-vert { background: var(--vert-bg); } .i-vert span { background: var(--vert); }
+  .i-bleu { background: var(--bleu-bg); } .i-bleu span { background: var(--bleu); }
+  .i-rose { background: var(--rose-bg); } .i-rose span { background: var(--rose); }
+  .i-orange { background: var(--orange-bg); } .i-orange span { background: var(--orange); }
+  .kpi-lib { font-size: .92rem; line-height: 1.25; }
+  .kpi-val { font-size: clamp(1.7rem, 2.6vw, 2.25rem); font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .kpi.alerte .kpi-val { color: var(--al); }
+  .kpi-bas { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .76rem; color: var(--muted); }
+
+  /* Grilles */
+  .rangee { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .span-2 { grid-column: span 2; }
+
+  /* Graphique en barres hachurées */
+  .graphique { display: grid; gap: 7px; max-height: 470px; overflow-y: auto; padding-right: 4px; }
+  .barre-ligne { display: grid; grid-template-columns: minmax(110px, 240px) minmax(0, 1fr); gap: 12px; align-items: center; }
+  .barre-nom { font-size: .8rem; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barre-nom b { color: var(--muted); font-weight: 600; margin-right: 4px; }
+  .barre-piste { position: relative; height: 20px; background: var(--track); border-radius: 7px; }
+  .barre { height: 100%; border-radius: 7px; min-width: 4px; transition: width .3s ease;
+    background-image: repeating-linear-gradient(135deg, var(--hachure) 0 2px, transparent 2px 7px); }
+  .cat-Boisson { background-color: var(--bleu); }
+  .cat-Repas { background-color: var(--rose); }
+  .cat-Snack { background-color: var(--vert); }
+  .barre-montant { position: absolute; top: 50%; transform: translateY(-50%); font-size: .74rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; background: var(--card); color: var(--text); border-radius: 999px; padding: 1px 8px; box-shadow: 0 0 0 1px var(--line); }
+  .legende { display: flex; flex-wrap: wrap; gap: 14px; font-size: .78rem; color: var(--muted); margin-top: 12px; }
+  .legende span { display: inline-flex; align-items: center; gap: 6px; }
+  .legende i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+  /* Anneau des stocks */
+  .anneau { position: relative; width: 210px; max-width: 100%; margin: 4px auto 18px; aspect-ratio: 1; }
+  .anneau svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .anneau-centre { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .anneau-centre strong { display: block; font-size: 2.6rem; font-weight: 400; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .anneau-centre small { color: var(--muted); font-size: .8rem; }
+  .bulle { position: absolute; top: 6px; left: -4px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: .74rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+  .bulle i { width: 7px; height: 7px; border-radius: 50%; background: var(--al); display: inline-block; }
+  .progres { display: grid; gap: 12px; }
+  .progres-ligne { display: grid; gap: 5px; }
+  .progres-ligne div:first-child { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+  .progres-ligne b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .progres-piste { height: 8px; background: var(--track); border-radius: 999px; overflow: hidden; }
+  .progres-piste i { display: block; height: 100%; border-radius: 999px; background-image: repeating-linear-gradient(135deg, var(--hachure) 0 2px, transparent 2px 6px); }
+
+  /* Liste des alertes */
+  .liste-alertes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 470px; overflow-y: auto; }
+  .liste-alertes li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--soft); }
+  .liste-alertes .pt { width: 8px; height: 8px; border-radius: 50%; }
+  .liste-alertes .nom { font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .liste-alertes .nom b { color: var(--muted); font-weight: 600; margin-right: 4px; }
+  .liste-alertes .niv { font-size: .78rem; font-weight: 700; color: var(--al); font-variant-numeric: tabular-nums; }
+  .vide { color: var(--muted); font-size: .84rem; background: none !important; }
+
+  /* Tableau */
+  .tableau-conteneur { max-height: 470px; overflow: auto; border-radius: 14px; border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 740px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { position: sticky; top: 0; z-index: 1; background: var(--soft); color: var(--muted); font-size: .72rem; font-weight: 600; white-space: normal; vertical-align: bottom; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:hover { background: var(--soft); }
+  tfoot td { position: sticky; bottom: 0; background: var(--soft); font-weight: 700; border-top: 1px solid var(--line); }
+  .statut { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+  .statut::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .statut.ok { background: var(--ok-bg); color: var(--ok); }
+  .statut.alerte { background: var(--al-bg); color: var(--al); }
+  .statut.alerte::before { border-radius: 1px; transform: rotate(45deg); }
+  .puce { display: inline-flex; align-items: center; gap: 6px; }
+  .puce i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Note */
+  .note { font-size: .82rem; color: var(--muted); }
+  .note ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  .note strong { color: var(--text); }
+  .note code { background: var(--soft); padding: 0 6px; border-radius: 4px; font-size: .78rem; color: var(--text); }
+
+  @media (max-width: 1100px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rangee { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .span-2 { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .topbar { grid-template-columns: 1fr; border-radius: 22px; justify-items: stretch; }
+    .logo { justify-self: start; }
+    .pilules { justify-content: flex-start; }
+    .topbar-droite { display: none; }
+    .rangee { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .kpis { grid-template-columns: 1fr; }
+    .barre-ligne { grid-template-columns: 1fr; gap: 2px; }
+    .barre-nom { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { .barre { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="topbar">
+    <div class="logo">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M5 9h12v5.5a5.5 5.5 0 0 1-5.5 5.5h-1A5.5 5.5 0 0 1 5 14.5z" fill="currentColor"/>
+        <path d="M17 10.5h1.6a2.4 2.4 0 0 1 0 4.8H17" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9 3.5c-1 1.3 1 2 0 3.3M13 3.5c-1 1.3 1 2 0 3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Campus Café
+    </div>
+    <nav class="pilules" aria-label="Filtrer par catégorie">
+      <button type="button" class="pilule filtre" data-cat="Tous" aria-pressed="true">Tous</button>
+      <button type="button" class="pilule filtre" data-cat="Boisson" aria-pressed="false">Boisson</button>
+      <button type="button" class="pilule filtre" data-cat="Repas" aria-pressed="false">Repas</button>
+      <button type="button" class="pilule filtre" data-cat="Snack" aria-pressed="false">Snack</button>
+    </nav>
+    <div class="topbar-droite">Journée fictive clôturée</div>
+  </header>
+
+  <div class="titre">
+    <div>
+      <h1>Tableau de bord des ventes</h1>
+      <p id="info-filtre" aria-live="polite"></p>
+    </div>
+    <div class="actions-titre">
+    <div class="segment" role="group" aria-label="Filtrer par statut du stock">
+      <span class="segment-lib">Stock</span>
+      <button type="button" class="seg filtre-stock" data-stock="Tous" aria-pressed="true">Tous <span class="nb" data-nbstock="Tous"></span></button>
+      <button type="button" class="seg filtre-stock" data-stock="Alerte" aria-pressed="false"><i style="background: var(--al)"></i>En alerte <span class="nb" data-nbstock="Alerte"></span></button>
+      <button type="button" class="seg filtre-stock" data-stock="OK" aria-pressed="false"><i style="background: var(--ok)"></i>OK <span class="nb" data-nbstock="OK"></span></button>
+    </div>
+    <button type="button" class="btn-noir" id="btn-reinit">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7a4.5 4.5 0 1 0 1.4-3.3M2.5 1.8v2.4h2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Réinitialiser
+    </button>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="Indicateurs">
+    <article class="carte kpi">
+      <div class="kpi-haut">
+        <div class="icone i-vert"><span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><text x="8" y="12.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="sans-serif">€</text></svg></span></div>
+        <div class="kpi-lib">Recettes</div>
+      </div>
+      <div class="kpi-val" id="kpi-recettes">–</div>
+      <div class="kpi-bas"><span>Σ quantité × prix unitaire</span><span class="pill-gris" data-libcat></span></div>
+    </article>
+    <article class="carte kpi">
+      <div class="kpi-haut">
+        <div class="icone i-bleu"><span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h8v3.5A3.5 3.5 0 0 1 7.5 13h-1A3.5 3.5 0 0 1 3 9.5z" fill="currentColor"/><path d="M11 7h1a1.6 1.6 0 0 1 0 3.2h-1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div>
+        <div class="kpi-lib">Unités<br>vendues</div>
+      </div>
+      <div class="kpi-val" id="kpi-unites">–</div>
+      <div class="kpi-bas"><span id="kpi-unites-sous"></span><span class="pill-gris" data-libcat></span></div>
+    </article>
+    <article class="carte kpi">
+      <div class="kpi-haut">
+        <div class="icone i-rose"><span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 12l3.5-4 3 2 4.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="kpi-lib">Contribution<br>simplifiée</div>
+      </div>
+      <div class="kpi-val" id="kpi-contribution">–</div>
+      <div class="kpi-bas"><span>Recettes − coûts directs</span><span class="pill-gris" id="kpi-marge"></span></div>
+    </article>
+    <article class="carte kpi alerte">
+      <div class="kpi-haut">
+        <div class="icone i-orange"><span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12.2" r="1.3" fill="currentColor"/></svg></span></div>
+        <div class="kpi-lib">Produits en<br>alerte de stock</div>
+      </div>
+      <div class="kpi-val" id="kpi-alertes">–</div>
+      <div class="kpi-bas"><span>stock restant ≤ seuil</span><span class="pill-gris" id="kpi-alertes-sur"></span></div>
+    </article>
+  </section>
+
+  <div class="rangee">
+    <section class="carte span-2" aria-labelledby="titre-graphique">
+      <div class="carte-tete">
+        <h2 id="titre-graphique">Recettes par produit</h2>
+        <button type="button" class="pill-gris" id="btn-graphique">Tout afficher</button>
+      </div>
+      <div class="graphique" id="graphique"></div>
+      <div class="legende">
+        <span><i class="cat-Boisson"></i>Boisson</span>
+        <span><i class="cat-Repas"></i>Repas</span>
+        <span><i class="cat-Snack"></i>Snack</span>
+      </div>
+    </section>
+
+    <section class="carte" aria-labelledby="titre-stock">
+      <div class="carte-tete">
+        <h2 id="titre-stock">État des stocks</h2>
+        <span class="pill-gris" data-libcat></span>
+      </div>
+      <div class="anneau">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--track)" stroke-width="10"/>
+          <circle id="arc-ok" cx="60" cy="60" r="50" fill="none" stroke="var(--vert)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+          <circle id="arc-al" cx="60" cy="60" r="50" fill="none" stroke="var(--al)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+        </svg>
+        <div class="anneau-centre" role="img" id="anneau-label"><div><strong id="anneau-n">–</strong><small>produits affichés</small></div></div>
+        <span class="bulle"><i></i><span id="bulle-al"></span></span>
+      </div>
+      <div class="progres">
+        <div class="progres-ligne">
+          <div><span>Stock OK</span><b id="pg-ok-txt"></b></div>
+          <div class="progres-piste"><i id="pg-ok" style="background-color: var(--vert)"></i></div>
+        </div>
+        <div class="progres-ligne">
+          <div><span>En alerte (≤ seuil)</span><b id="pg-al-txt"></b></div>
+          <div class="progres-piste"><i id="pg-al" style="background-color: var(--al)"></i></div>
+        </div>
+        <div class="progres-ligne">
+          <div><span>Épuisés (stock restant = 0)</span><b id="pg-ep-txt"></b></div>
+          <div class="progres-piste"><i id="pg-ep" style="background-color: var(--bleu)"></i></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="rangee">
+    <section class="carte" aria-labelledby="titre-alertes">
+      <div class="carte-tete">
+        <h2 id="titre-alertes">Alertes à traiter</h2>
+        <span class="pill-gris">restant / seuil</span>
+      </div>
+      <ul class="liste-alertes" id="liste-alertes"></ul>
+    </section>
+
+    <section class="carte span-2" aria-labelledby="titre-tableau">
+      <div class="carte-tete">
+        <h2 id="titre-tableau">Détail par produit</h2>
+        <span class="pill-gris" id="tableau-aide"></span>
+      </div>
+      <div class="tableau-conteneur">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Produit</th>
+              <th>Catégorie</th>
+              <th class="num">Quantité</th>
+              <th class="num">Recettes</th>
+              <th class="num">Contribution simplifiée</th>
+              <th class="num">Stock restant</th>
+              <th>Statut du stock</th>
+            </tr>
+          </thead>
+          <tbody id="corps-tableau"></tbody>
+          <tfoot id="pied-tableau"></tfoot>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="carte note" aria-labelledby="titre-note">
+    <div class="carte-tete"><h2 id="titre-note">Note de lecture</h2></div>
+    <ul>
+      <li><strong>Contribution simplifiée</strong> = recettes − coûts directs des unités vendues = <code>quantité × (prix unitaire − coût unitaire)</code>. Elle n'inclut ni salaires, ni loyer, ni autres charges : ce n'est pas un bénéfice net.</li>
+      <li><strong>Recettes</strong> = <code>quantité × prix unitaire</code>. <strong>Stock restant</strong> = <code>stock initial − quantité vendue</code>, calculé et jamais saisi. <strong>Alerte</strong> si stock restant ≤ seuil d'alerte.</li>
+      <li>Tous les éléments portent sur les produits affichés par les filtres (catégorie et statut du stock). Les données sont <strong>fictives</strong> et décrivent une seule journée clôturée, sans retour ni perte. Montants en euros.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+// =====================================================================
+// === DONNÉES : modifier ici (une ligne = un produit) ==================
+// Source : Campus_Cafe_Donnees.csv — nombres bruts, aucun résultat en dur
+// =====================================================================
+const DONNEES = [
+  { id: "P01", produit: "Café noir", categorie: "Boisson", quantite_vendue: 80, prix_unitaire: 2.0, cout_unitaire: 0.6, stock_initial: 100, seuil_alerte: 15 },
+  { id: "P02", produit: "Latte", categorie: "Boisson", quantite_vendue: 55, prix_unitaire: 3.0, cout_unitaire: 1.2, stock_initial: 60, seuil_alerte: 10 },
+  { id: "P03", produit: "Thé glacé", categorie: "Boisson", quantite_vendue: 30, prix_unitaire: 3.5, cout_unitaire: 1.4, stock_initial: 50, seuil_alerte: 10 },
+  { id: "P04", produit: "Sandwich", categorie: "Repas", quantite_vendue: 45, prix_unitaire: 4.0, cout_unitaire: 1.8, stock_initial: 50, seuil_alerte: 8 },
+  { id: "P05", produit: "Cookie", categorie: "Snack", quantite_vendue: 20, prix_unitaire: 4.5, cout_unitaire: 2.1, stock_initial: 25, seuil_alerte: 8 },
+  { id: "P06", produit: "Salade", categorie: "Repas", quantite_vendue: 25, prix_unitaire: 5.0, cout_unitaire: 2.5, stock_initial: 40, seuil_alerte: 10 },
+  { id: "P07", produit: "Espresso - petit format", categorie: "Boisson", quantite_vendue: 33, prix_unitaire: 5.5, cout_unitaire: 1.54, stock_initial: 61, seuil_alerte: 10 },
+  { id: "P08", produit: "Café allongé - petit format", categorie: "Boisson", quantite_vendue: 8, prix_unitaire: 3.0, cout_unitaire: 1.59, stock_initial: 10, seuil_alerte: 5 },
+  { id: "P09", produit: "Cappuccino - petit format", categorie: "Boisson", quantite_vendue: 51, prix_unitaire: 3.1, cout_unitaire: 1.12, stock_initial: 96, seuil_alerte: 12 },
+  { id: "P10", produit: "Mocaccino - petit format", categorie: "Boisson", quantite_vendue: 18, prix_unitaire: 2.2, cout_unitaire: 0.77, stock_initial: 54, seuil_alerte: 7 },
+  { id: "P11", produit: "Chocolat chaud - petit format", categorie: "Boisson", quantite_vendue: 21, prix_unitaire: 3.7, cout_unitaire: 1.7, stock_initial: 35, seuil_alerte: 14 },
+  { id: "P12", produit: "Matcha latte - petit format", categorie: "Boisson", quantite_vendue: 57, prix_unitaire: 3.5, cout_unitaire: 0.84, stock_initial: 69, seuil_alerte: 14 },
+  { id: "P13", produit: "Chaï latte - petit format", categorie: "Boisson", quantite_vendue: 64, prix_unitaire: 5.0, cout_unitaire: 1.65, stock_initial: 78, seuil_alerte: 13 },
+  { id: "P14", produit: "Thé vert - petit format", categorie: "Boisson", quantite_vendue: 11, prix_unitaire: 2.1, cout_unitaire: 1.01, stock_initial: 31, seuil_alerte: 12 },
+  { id: "P15", produit: "Thé noir - petit format", categorie: "Boisson", quantite_vendue: 10, prix_unitaire: 4.4, cout_unitaire: 1.98, stock_initial: 50, seuil_alerte: 15 },
+  { id: "P16", produit: "Infusion fruits rouges - petit format", categorie: "Boisson", quantite_vendue: 45, prix_unitaire: 3.7, cout_unitaire: 1.48, stock_initial: 53, seuil_alerte: 10 },
+  { id: "P17", produit: "Limonade - petit format", categorie: "Boisson", quantite_vendue: 36, prix_unitaire: 3.0, cout_unitaire: 1.41, stock_initial: 36, seuil_alerte: 13 },
+  { id: "P18", produit: "Smoothie mangue - petit format", categorie: "Boisson", quantite_vendue: 56, prix_unitaire: 2.8, cout_unitaire: 1.43, stock_initial: 94, seuil_alerte: 13 },
+  { id: "P19", produit: "Smoothie fraise - petit format", categorie: "Boisson", quantite_vendue: 35, prix_unitaire: 3.1, cout_unitaire: 1.05, stock_initial: 73, seuil_alerte: 12 },
+  { id: "P20", produit: "Jus d’orange - petit format", categorie: "Boisson", quantite_vendue: 2, prix_unitaire: 2.4, cout_unitaire: 0.74, stock_initial: 11, seuil_alerte: 11 },
+  { id: "P21", produit: "Citronnade - petit format", categorie: "Boisson", quantite_vendue: 5, prix_unitaire: 4.7, cout_unitaire: 1.97, stock_initial: 38, seuil_alerte: 10 },
+  { id: "P22", produit: "Espresso - format moyen", categorie: "Boisson", quantite_vendue: 28, prix_unitaire: 4.2, cout_unitaire: 1.81, stock_initial: 37, seuil_alerte: 9 },
+  { id: "P23", produit: "Café allongé - format moyen", categorie: "Boisson", quantite_vendue: 0, prix_unitaire: 1.8, cout_unitaire: 0.95, stock_initial: 7, seuil_alerte: 6 },
+  { id: "P24", produit: "Cappuccino - format moyen", categorie: "Boisson", quantite_vendue: 4, prix_unitaire: 3.8, cout_unitaire: 1.94, stock_initial: 15, seuil_alerte: 13 },
+  { id: "P25", produit: "Mocaccino - format moyen", categorie: "Boisson", quantite_vendue: 63, prix_unitaire: 3.9, cout_unitaire: 1.72, stock_initial: 98, seuil_alerte: 12 },
+  { id: "P26", produit: "Chocolat chaud - format moyen", categorie: "Boisson", quantite_vendue: 46, prix_unitaire: 2.8, cout_unitaire: 0.92, stock_initial: 72, seuil_alerte: 11 },
+  { id: "P27", produit: "Matcha latte - format moyen", categorie: "Boisson", quantite_vendue: 65, prix_unitaire: 4.1, cout_unitaire: 1.48, stock_initial: 109, seuil_alerte: 6 },
+  { id: "P28", produit: "Chaï latte - format moyen", categorie: "Boisson", quantite_vendue: 40, prix_unitaire: 3.6, cout_unitaire: 1.33, stock_initial: 46, seuil_alerte: 9 },
+  { id: "P29", produit: "Thé vert - format moyen", categorie: "Boisson", quantite_vendue: 19, prix_unitaire: 3.9, cout_unitaire: 1.01, stock_initial: 29, seuil_alerte: 4 },
+  { id: "P30", produit: "Thé noir - format moyen", categorie: "Boisson", quantite_vendue: 50, prix_unitaire: 2.4, cout_unitaire: 1.13, stock_initial: 94, seuil_alerte: 15 },
+  { id: "P31", produit: "Infusion fruits rouges - format moyen", categorie: "Boisson", quantite_vendue: 53, prix_unitaire: 3.7, cout_unitaire: 0.96, stock_initial: 87, seuil_alerte: 14 },
+  { id: "P32", produit: "Limonade - format moyen", categorie: "Boisson", quantite_vendue: 12, prix_unitaire: 4.8, cout_unitaire: 2.35, stock_initial: 19, seuil_alerte: 9 },
+  { id: "P33", produit: "Smoothie mangue - format moyen", categorie: "Boisson", quantite_vendue: 39, prix_unitaire: 5.1, cout_unitaire: 2.14, stock_initial: 43, seuil_alerte: 4 },
+  { id: "P34", produit: "Smoothie fraise - format moyen", categorie: "Boisson", quantite_vendue: 43, prix_unitaire: 4.7, cout_unitaire: 1.79, stock_initial: 43, seuil_alerte: 12 },
+  { id: "P35", produit: "Jus d’orange - format moyen", categorie: "Boisson", quantite_vendue: 47, prix_unitaire: 5.3, cout_unitaire: 2.97, stock_initial: 63, seuil_alerte: 8 },
+  { id: "P36", produit: "Citronnade - format moyen", categorie: "Boisson", quantite_vendue: 30, prix_unitaire: 3.4, cout_unitaire: 1.94, stock_initial: 44, seuil_alerte: 15 },
+  { id: "P37", produit: "Espresso - grand format", categorie: "Boisson", quantite_vendue: 49, prix_unitaire: 4.5, cout_unitaire: 1.89, stock_initial: 73, seuil_alerte: 6 },
+  { id: "P38", produit: "Café allongé - grand format", categorie: "Boisson", quantite_vendue: 24, prix_unitaire: 1.8, cout_unitaire: 0.45, stock_initial: 58, seuil_alerte: 9 },
+  { id: "P39", produit: "Cappuccino - grand format", categorie: "Boisson", quantite_vendue: 3, prix_unitaire: 2.5, cout_unitaire: 0.65, stock_initial: 27, seuil_alerte: 8 },
+  { id: "P40", produit: "Mocaccino - grand format", categorie: "Boisson", quantite_vendue: 34, prix_unitaire: 1.8, cout_unitaire: 0.92, stock_initial: 48, seuil_alerte: 15 },
+  { id: "P41", produit: "Chocolat chaud - grand format", categorie: "Boisson", quantite_vendue: 37, prix_unitaire: 2.3, cout_unitaire: 1.01, stock_initial: 82, seuil_alerte: 14 },
+  { id: "P42", produit: "Matcha latte - grand format", categorie: "Boisson", quantite_vendue: 60, prix_unitaire: 3.2, cout_unitaire: 1.5, stock_initial: 98, seuil_alerte: 9 },
+  { id: "P43", produit: "Chaï latte - grand format", categorie: "Boisson", quantite_vendue: 23, prix_unitaire: 3.7, cout_unitaire: 1.78, stock_initial: 53, seuil_alerte: 4 },
+  { id: "P44", produit: "Thé vert - grand format", categorie: "Boisson", quantite_vendue: 38, prix_unitaire: 5.4, cout_unitaire: 3.08, stock_initial: 49, seuil_alerte: 11 },
+  { id: "P45", produit: "Thé noir - grand format", categorie: "Boisson", quantite_vendue: 26, prix_unitaire: 2.2, cout_unitaire: 0.81, stock_initial: 64, seuil_alerte: 15 },
+  { id: "P46", produit: "Infusion fruits rouges - grand format", categorie: "Boisson", quantite_vendue: 0, prix_unitaire: 5.1, cout_unitaire: 2.65, stock_initial: 24, seuil_alerte: 11 },
+  { id: "P47", produit: "Limonade - grand format", categorie: "Boisson", quantite_vendue: 33, prix_unitaire: 3.5, cout_unitaire: 1.75, stock_initial: 50, seuil_alerte: 6 },
+  { id: "P48", produit: "Smoothie mangue - grand format", categorie: "Boisson", quantite_vendue: 8, prix_unitaire: 3.6, cout_unitaire: 0.9, stock_initial: 15, seuil_alerte: 13 },
+  { id: "P49", produit: "Smoothie fraise - grand format", categorie: "Boisson", quantite_vendue: 51, prix_unitaire: 3.5, cout_unitaire: 1.75, stock_initial: 86, seuil_alerte: 12 },
+  { id: "P50", produit: "Jus d’orange - grand format", categorie: "Boisson", quantite_vendue: 18, prix_unitaire: 4.6, cout_unitaire: 1.24, stock_initial: 42, seuil_alerte: 7 },
+  { id: "P51", produit: "Citronnade - grand format", categorie: "Boisson", quantite_vendue: 21, prix_unitaire: 1.9, cout_unitaire: 1.03, stock_initial: 21, seuil_alerte: 10 },
+  { id: "P52", produit: "Espresso - version glacée", categorie: "Boisson", quantite_vendue: 57, prix_unitaire: 1.9, cout_unitaire: 0.84, stock_initial: 63, seuil_alerte: 10 },
+  { id: "P53", produit: "Café allongé - version glacée", categorie: "Boisson", quantite_vendue: 64, prix_unitaire: 2.2, cout_unitaire: 1.25, stock_initial: 78, seuil_alerte: 13 },
+  { id: "P54", produit: "Cappuccino - version glacée", categorie: "Boisson", quantite_vendue: 11, prix_unitaire: 3.3, cout_unitaire: 0.79, stock_initial: 21, seuil_alerte: 4 },
+  { id: "P55", produit: "Mocaccino - version glacée", categorie: "Boisson", quantite_vendue: 10, prix_unitaire: 2.4, cout_unitaire: 0.98, stock_initial: 21, seuil_alerte: 11 },
+  { id: "P56", produit: "Chocolat chaud - version glacée", categorie: "Boisson", quantite_vendue: 62, prix_unitaire: 2.0, cout_unitaire: 1.1, stock_initial: 71, seuil_alerte: 11 },
+  { id: "P57", produit: "Matcha latte - version glacée", categorie: "Boisson", quantite_vendue: 17, prix_unitaire: 4.9, cout_unitaire: 2.06, stock_initial: 39, seuil_alerte: 14 },
+  { id: "P58", produit: "Chaï latte - version glacée", categorie: "Boisson", quantite_vendue: 56, prix_unitaire: 2.4, cout_unitaire: 0.79, stock_initial: 94, seuil_alerte: 13 },
+  { id: "P59", produit: "Thé vert - version glacée", categorie: "Boisson", quantite_vendue: 35, prix_unitaire: 3.1, cout_unitaire: 1.18, stock_initial: 50, seuil_alerte: 8 },
+  { id: "P60", produit: "Thé noir - version glacée", categorie: "Boisson", quantite_vendue: 2, prix_unitaire: 3.2, cout_unitaire: 1.76, stock_initial: 3, seuil_alerte: 7 },
+  { id: "P61", produit: "Infusion fruits rouges - version glacée", categorie: "Boisson", quantite_vendue: 5, prix_unitaire: 3.3, cout_unitaire: 1.32, stock_initial: 37, seuil_alerte: 10 },
+  { id: "P62", produit: "Limonade - version glacée", categorie: "Boisson", quantite_vendue: 28, prix_unitaire: 5.0, cout_unitaire: 2.05, stock_initial: 70, seuil_alerte: 13 },
+  { id: "P63", produit: "Smoothie mangue - version glacée", categorie: "Boisson", quantite_vendue: 55, prix_unitaire: 2.9, cout_unitaire: 0.7, stock_initial: 72, seuil_alerte: 4 },
+  { id: "P64", produit: "Smoothie fraise - version glacée", categorie: "Boisson", quantite_vendue: 6, prix_unitaire: 2.8, cout_unitaire: 1.15, stock_initial: 11, seuil_alerte: 7 },
+  { id: "P65", produit: "Jus d’orange - version glacée", categorie: "Boisson", quantite_vendue: 57, prix_unitaire: 4.1, cout_unitaire: 2.05, stock_initial: 71, seuil_alerte: 6 },
+  { id: "P66", produit: "Citronnade - version glacée", categorie: "Boisson", quantite_vendue: 64, prix_unitaire: 2.2, cout_unitaire: 0.68, stock_initial: 77, seuil_alerte: 13 },
+  { id: "P67", produit: "Espresso - version sans sucre", categorie: "Boisson", quantite_vendue: 20, prix_unitaire: 4.4, cout_unitaire: 1.8, stock_initial: 54, seuil_alerte: 13 },
+  { id: "P68", produit: "Café allongé - version sans sucre", categorie: "Boisson", quantite_vendue: 15, prix_unitaire: 5.3, cout_unitaire: 2.65, stock_initial: 15, seuil_alerte: 4 },
+  { id: "P69", produit: "Cappuccino - version sans sucre", categorie: "Boisson", quantite_vendue: 0, prix_unitaire: 2.7, cout_unitaire: 0.92, stock_initial: 34, seuil_alerte: 9 },
+  { id: "P70", produit: "Mocaccino - version sans sucre", categorie: "Boisson", quantite_vendue: 23, prix_unitaire: 3.1, cout_unitaire: 1.3, stock_initial: 59, seuil_alerte: 8 },
+  { id: "P71", produit: "Chocolat chaud - version sans sucre", categorie: "Boisson", quantite_vendue: 38, prix_unitaire: 2.8, cout_unitaire: 1.43, stock_initial: 58, seuil_alerte: 11 },
+  { id: "P72", produit: "Matcha latte - version sans sucre", categorie: "Boisson", quantite_vendue: 25, prix_unitaire: 3.9, cout_unitaire: 1.01, stock_initial: 31, seuil_alerte: 14 },
+  { id: "P73", produit: "Chaï latte - version sans sucre", categorie: "Boisson", quantite_vendue: 32, prix_unitaire: 4.6, cout_unitaire: 2.16, stock_initial: 62, seuil_alerte: 9 },
+  { id: "P74", produit: "Thé vert - version sans sucre", categorie: "Boisson", quantite_vendue: 43, prix_unitaire: 2.3, cout_unitaire: 1.15, stock_initial: 75, seuil_alerte: 12 },
+  { id: "P75", produit: "Thé noir - version sans sucre", categorie: "Boisson", quantite_vendue: 42, prix_unitaire: 2.4, cout_unitaire: 0.74, stock_initial: 82, seuil_alerte: 7 },
+  { id: "P76", produit: "Infusion fruits rouges - version sans sucre", categorie: "Boisson", quantite_vendue: 13, prix_unitaire: 3.5, cout_unitaire: 1.75, stock_initial: 15, seuil_alerte: 14 },
+  { id: "P77", produit: "Limonade - version sans sucre", categorie: "Boisson", quantite_vendue: 4, prix_unitaire: 3.2, cout_unitaire: 1.63, stock_initial: 17, seuil_alerte: 13 },
+  { id: "P78", produit: "Smoothie mangue - version sans sucre", categorie: "Boisson", quantite_vendue: 24, prix_unitaire: 4.0, cout_unitaire: 2.12, stock_initial: 42, seuil_alerte: 9 },
+  { id: "P79", produit: "Smoothie fraise - version sans sucre", categorie: "Boisson", quantite_vendue: 3, prix_unitaire: 5.5, cout_unitaire: 2.53, stock_initial: 23, seuil_alerte: 8 },
+  { id: "P80", produit: "Jus d’orange - version sans sucre", categorie: "Boisson", quantite_vendue: 34, prix_unitaire: 4.8, cout_unitaire: 2.06, stock_initial: 39, seuil_alerte: 11 },
+  { id: "P81", produit: "Citronnade - version sans sucre", categorie: "Boisson", quantite_vendue: 37, prix_unitaire: 3.3, cout_unitaire: 1.39, stock_initial: 78, seuil_alerte: 6 },
+  { id: "P82", produit: "Espresso - version vanille", categorie: "Boisson", quantite_vendue: 60, prix_unitaire: 2.8, cout_unitaire: 1.37, stock_initial: 70, seuil_alerte: 5 },
+  { id: "P83", produit: "Café allongé - version vanille", categorie: "Boisson", quantite_vendue: 23, prix_unitaire: 3.1, cout_unitaire: 1.36, stock_initial: 40, seuil_alerte: 12 },
+  { id: "P84", produit: "Wrap poulet - portion classique", categorie: "Repas", quantite_vendue: 38, prix_unitaire: 4.2, cout_unitaire: 1.64, stock_initial: 41, seuil_alerte: 15 },
+  { id: "P85", produit: "Wrap légumes - portion classique", categorie: "Repas", quantite_vendue: 25, prix_unitaire: 9.3, cout_unitaire: 5.02, stock_initial: 25, seuil_alerte: 6 },
+  { id: "P86", produit: "Panini mozzarella - portion classique", categorie: "Repas", quantite_vendue: 61, prix_unitaire: 4.1, cout_unitaire: 1.64, stock_initial: 84, seuil_alerte: 10 },
+  { id: "P87", produit: "Panini jambon - portion classique", categorie: "Repas", quantite_vendue: 52, prix_unitaire: 8.0, cout_unitaire: 2.64, stock_initial: 78, seuil_alerte: 5 },
+  { id: "P88", produit: "Bagel saumon - portion classique", categorie: "Repas", quantite_vendue: 47, prix_unitaire: 6.7, cout_unitaire: 2.28, stock_initial: 59, seuil_alerte: 12 },
+  { id: "P89", produit: "Bagel légumes - portion classique", categorie: "Repas", quantite_vendue: 51, prix_unitaire: 7.1, cout_unitaire: 2.41, stock_initial: 75, seuil_alerte: 4 },
+  { id: "P90", produit: "Salade quinoa - portion classique", categorie: "Repas", quantite_vendue: 18, prix_unitaire: 8.6, cout_unitaire: 4.04, stock_initial: 42, seuil_alerte: 15 },
+  { id: "P91", produit: "Salade pâtes - portion classique", categorie: "Repas", quantite_vendue: 21, prix_unitaire: 8.1, cout_unitaire: 2.27, stock_initial: 43, seuil_alerte: 6 },
+  { id: "P92", produit: "Bowl lentilles - portion classique", categorie: "Repas", quantite_vendue: 0, prix_unitaire: 8.8, cout_unitaire: 4.66, stock_initial: 4, seuil_alerte: 6 },
+  { id: "P93", produit: "Bowl riz - portion classique", categorie: "Repas", quantite_vendue: 64, prix_unitaire: 8.4, cout_unitaire: 3.78, stock_initial: 78, seuil_alerte: 13 },
+  { id: "P94", produit: "Quiche légumes - portion classique", categorie: "Repas", quantite_vendue: 11, prix_unitaire: 4.7, cout_unitaire: 2.07, stock_initial: 41, seuil_alerte: 8 },
+  { id: "P95", produit: "Tarte tomate - portion classique", categorie: "Repas", quantite_vendue: 10, prix_unitaire: 6.2, cout_unitaire: 2.17, stock_initial: 44, seuil_alerte: 15 },
+  { id: "P96", produit: "Sandwich thon - portion classique", categorie: "Repas", quantite_vendue: 45, prix_unitaire: 6.5, cout_unitaire: 1.95, stock_initial: 47, seuil_alerte: 6 },
+  { id: "P97", produit: "Sandwich houmous - portion classique", categorie: "Repas", quantite_vendue: 36, prix_unitaire: 4.8, cout_unitaire: 1.49, stock_initial: 70, seuil_alerte: 9 },
+  { id: "P98", produit: "Soupe légumes - portion classique", categorie: "Repas", quantite_vendue: 31, prix_unitaire: 9.1, cout_unitaire: 2.37, stock_initial: 49, seuil_alerte: 12 },
+  { id: "P99", produit: "Wrap poulet - grande portion", categorie: "Repas", quantite_vendue: 14, prix_unitaire: 6.6, cout_unitaire: 1.78, stock_initial: 25, seuil_alerte: 11 },
+  { id: "P100", produit: "Wrap légumes - grande portion", categorie: "Repas", quantite_vendue: 2, prix_unitaire: 8.6, cout_unitaire: 4.04, stock_initial: 5, seuil_alerte: 11 },
+  { id: "P101", produit: "Panini mozzarella - grande portion", categorie: "Repas", quantite_vendue: 5, prix_unitaire: 6.5, cout_unitaire: 1.95, stock_initial: 38, seuil_alerte: 10 },
+  { id: "P102", produit: "Panini jambon - grande portion", categorie: "Repas", quantite_vendue: 28, prix_unitaire: 8.0, cout_unitaire: 2.96, stock_initial: 28, seuil_alerte: 13 },
+  { id: "P103", produit: "Bagel saumon - grande portion", categorie: "Repas", quantite_vendue: 48, prix_unitaire: 4.4, cout_unitaire: 1.36, stock_initial: 82, seuil_alerte: 9 },
+  { id: "P104", produit: "Bagel légumes - grande portion", categorie: "Repas", quantite_vendue: 59, prix_unitaire: 5.5, cout_unitaire: 2.97, stock_initial: 63, seuil_alerte: 8 },
+  { id: "P105", produit: "Salade quinoa - grande portion", categorie: "Repas", quantite_vendue: 58, prix_unitaire: 7.0, cout_unitaire: 3.99, stock_initial: 78, seuil_alerte: 7 },
+  { id: "P106", produit: "Salade pâtes - grande portion", categorie: "Repas", quantite_vendue: 29, prix_unitaire: 4.1, cout_unitaire: 1.56, stock_initial: 58, seuil_alerte: 14 },
+  { id: "P107", produit: "Bowl lentilles - grande portion", categorie: "Repas", quantite_vendue: 20, prix_unitaire: 4.8, cout_unitaire: 2.06, stock_initial: 38, seuil_alerte: 9 },
+  { id: "P108", produit: "Bowl riz - grande portion", categorie: "Repas", quantite_vendue: 15, prix_unitaire: 8.3, cout_unitaire: 3.98, stock_initial: 23, seuil_alerte: 12 },
+  { id: "P109", produit: "Quiche légumes - grande portion", categorie: "Repas", quantite_vendue: 62, prix_unitaire: 9.0, cout_unitaire: 4.59, stock_initial: 96, seuil_alerte: 15 },
+  { id: "P110", produit: "Tarte tomate - grande portion", categorie: "Repas", quantite_vendue: 17, prix_unitaire: 6.1, cout_unitaire: 2.56, stock_initial: 31, seuil_alerte: 14 },
+  { id: "P111", produit: "Sandwich thon - grande portion", categorie: "Repas", quantite_vendue: 53, prix_unitaire: 4.9, cout_unitaire: 1.18, stock_initial: 62, seuil_alerte: 6 },
+  { id: "P112", produit: "Sandwich houmous - grande portion", categorie: "Repas", quantite_vendue: 12, prix_unitaire: 8.0, cout_unitaire: 2.16, stock_initial: 14, seuil_alerte: 13 },
+  { id: "P113", produit: "Soupe légumes - grande portion", categorie: "Repas", quantite_vendue: 39, prix_unitaire: 4.3, cout_unitaire: 1.81, stock_initial: 78, seuil_alerte: 12 },
+  { id: "P114", produit: "Wrap poulet - version épicée", categorie: "Repas", quantite_vendue: 54, prix_unitaire: 9.0, cout_unitaire: 4.95, stock_initial: 98, seuil_alerte: 11 },
+  { id: "P115", produit: "Wrap légumes - version épicée", categorie: "Repas", quantite_vendue: 0, prix_unitaire: 7.7, cout_unitaire: 2.0, stock_initial: 20, seuil_alerte: 15 },
+  { id: "P116", produit: "Panini mozzarella - version épicée", categorie: "Repas", quantite_vendue: 13, prix_unitaire: 4.1, cout_unitaire: 1.15, stock_initial: 15, seuil_alerte: 6 },
+  { id: "P117", produit: "Panini jambon - version épicée", categorie: "Repas", quantite_vendue: 4, prix_unitaire: 5.6, cout_unitaire: 2.63, stock_initial: 42, seuil_alerte: 9 },
+  { id: "P118", produit: "Bagel saumon - version épicée", categorie: "Repas", quantite_vendue: 63, prix_unitaire: 5.9, cout_unitaire: 1.89, stock_initial: 87, seuil_alerte: 8 },
+  { id: "P119", produit: "Bagel légumes - version épicée", categorie: "Repas", quantite_vendue: 46, prix_unitaire: 5.8, cout_unitaire: 2.61, stock_initial: 46, seuil_alerte: 15 },
+  { id: "P120", produit: "Salade quinoa - version épicée", categorie: "Repas", quantite_vendue: 34, prix_unitaire: 4.6, cout_unitaire: 2.07, stock_initial: 35, seuil_alerte: 15 },
+  { id: "P121", produit: "Salade pâtes - version épicée", categorie: "Repas", quantite_vendue: 37, prix_unitaire: 4.9, cout_unitaire: 1.67, stock_initial: 51, seuil_alerte: 14 },
+  { id: "P122", produit: "Bowl lentilles - version épicée", categorie: "Repas", quantite_vendue: 9, prix_unitaire: 5.3, cout_unitaire: 2.65, stock_initial: 16, seuil_alerte: 6 },
+  { id: "P123", produit: "Bowl riz - version épicée", categorie: "Repas", quantite_vendue: 16, prix_unitaire: 5.2, cout_unitaire: 1.4, stock_initial: 22, seuil_alerte: 5 },
+  { id: "P124", produit: "Quiche légumes - version épicée", categorie: "Repas", quantite_vendue: 27, prix_unitaire: 7.1, cout_unitaire: 2.41, stock_initial: 31, seuil_alerte: 8 },
+  { id: "P125", produit: "Tarte tomate - version épicée", categorie: "Repas", quantite_vendue: 26, prix_unitaire: 6.2, cout_unitaire: 3.16, stock_initial: 52, seuil_alerte: 15 },
+  { id: "P126", produit: "Sandwich thon - version épicée", categorie: "Repas", quantite_vendue: 61, prix_unitaire: 6.5, cout_unitaire: 2.34, stock_initial: 79, seuil_alerte: 6 },
+  { id: "P127", produit: "Sandwich houmous - version épicée", categorie: "Repas", quantite_vendue: 52, prix_unitaire: 8.8, cout_unitaire: 3.08, stock_initial: 62, seuil_alerte: 9 },
+  { id: "P128", produit: "Soupe légumes - version épicée", categorie: "Repas", quantite_vendue: 47, prix_unitaire: 6.7, cout_unitaire: 2.14, stock_initial: 59, seuil_alerte: 12 },
+  { id: "P129", produit: "Wrap poulet - version aux herbes", categorie: "Repas", quantite_vendue: 30, prix_unitaire: 8.2, cout_unitaire: 4.51, stock_initial: 66, seuil_alerte: 7 },
+  { id: "P130", produit: "Wrap légumes - version aux herbes", categorie: "Repas", quantite_vendue: 49, prix_unitaire: 4.5, cout_unitaire: 2.43, stock_initial: 62, seuil_alerte: 10 },
+  { id: "P131", produit: "Panini mozzarella - version aux herbes", categorie: "Repas", quantite_vendue: 24, prix_unitaire: 9.2, cout_unitaire: 3.22, stock_initial: 50, seuil_alerte: 9 },
+  { id: "P132", produit: "Panini jambon - version aux herbes", categorie: "Repas", quantite_vendue: 3, prix_unitaire: 7.1, cout_unitaire: 2.84, stock_initial: 7, seuil_alerte: 4 },
+  { id: "P133", produit: "Bagel saumon - version aux herbes", categorie: "Repas", quantite_vendue: 7, prix_unitaire: 9.1, cout_unitaire: 2.73, stock_initial: 43, seuil_alerte: 4 },
+  { id: "P134", produit: "Bagel légumes - version aux herbes", categorie: "Repas", quantite_vendue: 22, prix_unitaire: 4.2, cout_unitaire: 1.97, stock_initial: 44, seuil_alerte: 7 },
+  { id: "P135", produit: "Salade quinoa - version aux herbes", categorie: "Repas", quantite_vendue: 9, prix_unitaire: 8.5, cout_unitaire: 2.55, stock_initial: 24, seuil_alerte: 14 },
+  { id: "P136", produit: "Salade pâtes - version aux herbes", categorie: "Repas", quantite_vendue: 16, prix_unitaire: 8.4, cout_unitaire: 3.28, stock_initial: 16, seuil_alerte: 13 },
+  { id: "P137", produit: "Bowl lentilles - version aux herbes", categorie: "Repas", quantite_vendue: 36, prix_unitaire: 4.8, cout_unitaire: 2.06, stock_initial: 74, seuil_alerte: 9 },
+  { id: "P138", produit: "Bowl riz - version aux herbes", categorie: "Repas", quantite_vendue: 0, prix_unitaire: 6.7, cout_unitaire: 2.01, stock_initial: 34, seuil_alerte: 9 },
+  { id: "P139", produit: "Quiche légumes - version aux herbes", categorie: "Repas", quantite_vendue: 35, prix_unitaire: 7.9, cout_unitaire: 4.42, stock_initial: 64, seuil_alerte: 12 },
+  { id: "P140", produit: "Tarte tomate - version aux herbes", categorie: "Repas", quantite_vendue: 2, prix_unitaire: 9.4, cout_unitaire: 4.42, stock_initial: 10, seuil_alerte: 15 },
+  { id: "P141", produit: "Sandwich thon - version aux herbes", categorie: "Repas", quantite_vendue: 5, prix_unitaire: 5.7, cout_unitaire: 2.62, stock_initial: 47, seuil_alerte: 14 },
+  { id: "P142", produit: "Cookie chocolat - petit format", categorie: "Snack", quantite_vendue: 28, prix_unitaire: 3.4, cout_unitaire: 0.92, stock_initial: 62, seuil_alerte: 5 },
+  { id: "P143", produit: "Cookie noisette - petit format", categorie: "Snack", quantite_vendue: 55, prix_unitaire: 3.1, cout_unitaire: 1.49, stock_initial: 67, seuil_alerte: 12 },
+  { id: "P144", produit: "Muffin myrtille - petit format", categorie: "Snack", quantite_vendue: 59, prix_unitaire: 2.5, cout_unitaire: 0.85, stock_initial: 63, seuil_alerte: 8 },
+  { id: "P145", produit: "Muffin citron - petit format", categorie: "Snack", quantite_vendue: 58, prix_unitaire: 3.0, cout_unitaire: 0.75, stock_initial: 76, seuil_alerte: 7 },
+  { id: "P146", produit: "Brownie - petit format", categorie: "Snack", quantite_vendue: 29, prix_unitaire: 3.9, cout_unitaire: 2.11, stock_initial: 47, seuil_alerte: 10 },
+  { id: "P147", produit: "Banana bread - petit format", categorie: "Snack", quantite_vendue: 20, prix_unitaire: 4.6, cout_unitaire: 1.24, stock_initial: 54, seuil_alerte: 9 },
+  { id: "P148", produit: "Madeleine - petit format", categorie: "Snack", quantite_vendue: 15, prix_unitaire: 3.3, cout_unitaire: 0.86, stock_initial: 19, seuil_alerte: 4 },
+  { id: "P149", produit: "Cake marbré - petit format", categorie: "Snack", quantite_vendue: 62, prix_unitaire: 4.4, cout_unitaire: 1.36, stock_initial: 76, seuil_alerte: 7 },
+  { id: "P150", produit: "Yaourt nature - petit format", categorie: "Snack", quantite_vendue: 17, prix_unitaire: 1.9, cout_unitaire: 0.8, stock_initial: 50, seuil_alerte: 6 },
+  { id: "P151", produit: "Fromage blanc - petit format", categorie: "Snack", quantite_vendue: 56, prix_unitaire: 3.6, cout_unitaire: 1.48, stock_initial: 94, seuil_alerte: 5 },
+  { id: "P152", produit: "Salade de fruits - petit format", categorie: "Snack", quantite_vendue: 35, prix_unitaire: 3.7, cout_unitaire: 1.33, stock_initial: 39, seuil_alerte: 4 },
+  { id: "P153", produit: "Compote pomme - petit format", categorie: "Snack", quantite_vendue: 2, prix_unitaire: 4.8, cout_unitaire: 2.74, stock_initial: 2, seuil_alerte: 15 },
+  { id: "P154", produit: "Barre céréales - petit format", categorie: "Snack", quantite_vendue: 54, prix_unitaire: 1.6, cout_unitaire: 0.53, stock_initial: 65, seuil_alerte: 11 },
+  { id: "P155", produit: "Granola - petit format", categorie: "Snack", quantite_vendue: 42, prix_unitaire: 4.0, cout_unitaire: 2.12, stock_initial: 64, seuil_alerte: 7 },
+  { id: "P156", produit: "Biscuit avoine - petit format", categorie: "Snack", quantite_vendue: 13, prix_unitaire: 3.3, cout_unitaire: 0.99, stock_initial: 21, seuil_alerte: 10 },
+  { id: "P157", produit: "Cookie chocolat - format classique", categorie: "Snack", quantite_vendue: 4, prix_unitaire: 2.8, cout_unitaire: 1.43, stock_initial: 22, seuil_alerte: 13 },
+  { id: "P158", produit: "Cookie noisette - format classique", categorie: "Snack", quantite_vendue: 63, prix_unitaire: 1.5, cout_unitaire: 0.54, stock_initial: 75, seuil_alerte: 4 },
+  { id: "P159", produit: "Muffin myrtille - format classique", categorie: "Snack", quantite_vendue: 46, prix_unitaire: 3.8, cout_unitaire: 2.17, stock_initial: 72, seuil_alerte: 15 },
+  { id: "P160", produit: "Muffin citron - format classique", categorie: "Snack", quantite_vendue: 65, prix_unitaire: 3.9, cout_unitaire: 1.79, stock_initial: 67, seuil_alerte: 6 },
+  { id: "P161", produit: "Brownie - format classique", categorie: "Snack", quantite_vendue: 0, prix_unitaire: 2.4, cout_unitaire: 1.22, stock_initial: 13, seuil_alerte: 10 },
+  { id: "P162", produit: "Banana bread - format classique", categorie: "Snack", quantite_vendue: 60, prix_unitaire: 2.0, cout_unitaire: 0.86, stock_initial: 102, seuil_alerte: 13 },
+  { id: "P163", produit: "Madeleine - format classique", categorie: "Snack", quantite_vendue: 23, prix_unitaire: 2.7, cout_unitaire: 1.4, stock_initial: 35, seuil_alerte: 4 },
+  { id: "P164", produit: "Cake marbré - format classique", categorie: "Snack", quantite_vendue: 38, prix_unitaire: 4.4, cout_unitaire: 2.24, stock_initial: 39, seuil_alerte: 7 },
+  { id: "P165", produit: "Yaourt nature - format classique", categorie: "Snack", quantite_vendue: 25, prix_unitaire: 1.5, cout_unitaire: 0.78, stock_initial: 39, seuil_alerte: 14 },
+  { id: "P166", produit: "Fromage blanc - format classique", categorie: "Snack", quantite_vendue: 61, prix_unitaire: 2.5, cout_unitaire: 1.25, stock_initial: 91, seuil_alerte: 14 },
+  { id: "P167", produit: "Salade de fruits - format classique", categorie: "Snack", quantite_vendue: 52, prix_unitaire: 4.8, cout_unitaire: 1.97, stock_initial: 78, seuil_alerte: 9 },
+  { id: "P168", produit: "Compote pomme - format classique", categorie: "Snack", quantite_vendue: 47, prix_unitaire: 2.9, cout_unitaire: 1.39, stock_initial: 55, seuil_alerte: 12 },
+  { id: "P169", produit: "Barre céréales - format classique", categorie: "Snack", quantite_vendue: 30, prix_unitaire: 4.4, cout_unitaire: 2.42, stock_initial: 58, seuil_alerte: 11 },
+  { id: "P170", produit: "Granola - format classique", categorie: "Snack", quantite_vendue: 49, prix_unitaire: 1.7, cout_unitaire: 0.44, stock_initial: 49, seuil_alerte: 10 },
+  { id: "P171", produit: "Biscuit avoine - format classique", categorie: "Snack", quantite_vendue: 21, prix_unitaire: 3.5, cout_unitaire: 1.61, stock_initial: 65, seuil_alerte: 6 },
+  { id: "P172", produit: "Cookie chocolat - grand format", categorie: "Snack", quantite_vendue: 44, prix_unitaire: 1.4, cout_unitaire: 0.57, stock_initial: 48, seuil_alerte: 9 },
+  { id: "P173", produit: "Cookie noisette - grand format", categorie: "Snack", quantite_vendue: 7, prix_unitaire: 2.3, cout_unitaire: 0.92, stock_initial: 39, seuil_alerte: 12 },
+  { id: "P174", produit: "Muffin myrtille - grand format", categorie: "Snack", quantite_vendue: 22, prix_unitaire: 3.6, cout_unitaire: 1.84, stock_initial: 50, seuil_alerte: 15 },
+  { id: "P175", produit: "Muffin citron - grand format", categorie: "Snack", quantite_vendue: 9, prix_unitaire: 4.1, cout_unitaire: 2.13, stock_initial: 43, seuil_alerte: 10 },
+  { id: "P176", produit: "Brownie - grand format", categorie: "Snack", quantite_vendue: 16, prix_unitaire: 1.2, cout_unitaire: 0.35, stock_initial: 25, seuil_alerte: 9 },
+  { id: "P177", produit: "Banana bread - grand format", categorie: "Snack", quantite_vendue: 36, prix_unitaire: 1.8, cout_unitaire: 0.74, stock_initial: 54, seuil_alerte: 13 },
+  { id: "P178", produit: "Madeleine - grand format", categorie: "Snack", quantite_vendue: 31, prix_unitaire: 2.5, cout_unitaire: 0.75, stock_initial: 53, seuil_alerte: 8 },
+  { id: "P179", produit: "Cake marbré - grand format", categorie: "Snack", quantite_vendue: 14, prix_unitaire: 2.8, cout_unitaire: 1.48, stock_initial: 56, seuil_alerte: 15 },
+  { id: "P180", produit: "Yaourt nature - grand format", categorie: "Snack", quantite_vendue: 33, prix_unitaire: 3.9, cout_unitaire: 1.79, stock_initial: 39, seuil_alerte: 10 },
+  { id: "P181", produit: "Fromage blanc - grand format", categorie: "Snack", quantite_vendue: 8, prix_unitaire: 2.6, cout_unitaire: 0.91, stock_initial: 30, seuil_alerte: 13 },
+  { id: "P182", produit: "Salade de fruits - grand format", categorie: "Snack", quantite_vendue: 51, prix_unitaire: 2.3, cout_unitaire: 1.24, stock_initial: 94, seuil_alerte: 4 },
+  { id: "P183", produit: "Compote pomme - grand format", categorie: "Snack", quantite_vendue: 18, prix_unitaire: 2.6, cout_unitaire: 1.48, stock_initial: 40, seuil_alerte: 7 },
+  { id: "P184", produit: "Barre céréales - grand format", categorie: "Snack", quantite_vendue: 0, prix_unitaire: 4.9, cout_unitaire: 2.45, stock_initial: 11, seuil_alerte: 11 },
+  { id: "P185", produit: "Granola - grand format", categorie: "Snack", quantite_vendue: 57, prix_unitaire: 1.3, cout_unitaire: 0.57, stock_initial: 86, seuil_alerte: 6 },
+  { id: "P186", produit: "Biscuit avoine - grand format", categorie: "Snack", quantite_vendue: 64, prix_unitaire: 4.6, cout_unitaire: 1.98, stock_initial: 98, seuil_alerte: 9 },
+  { id: "P187", produit: "Cookie chocolat - format à partager", categorie: "Snack", quantite_vendue: 11, prix_unitaire: 1.7, cout_unitaire: 0.61, stock_initial: 11, seuil_alerte: 4 },
+  { id: "P188", produit: "Cookie noisette - format à partager", categorie: "Snack", quantite_vendue: 15, prix_unitaire: 2.3, cout_unitaire: 0.64, stock_initial: 19, seuil_alerte: 12 },
+  { id: "P189", produit: "Muffin myrtille - format à partager", categorie: "Snack", quantite_vendue: 62, prix_unitaire: 2.8, cout_unitaire: 1.37, stock_initial: 102, seuil_alerte: 11 },
+  { id: "P190", produit: "Muffin citron - format à partager", categorie: "Snack", quantite_vendue: 17, prix_unitaire: 2.9, cout_unitaire: 0.87, stock_initial: 51, seuil_alerte: 14 },
+  { id: "P191", produit: "Brownie - format à partager", categorie: "Snack", quantite_vendue: 56, prix_unitaire: 3.4, cout_unitaire: 1.46, stock_initial: 70, seuil_alerte: 9 },
+  { id: "P192", produit: "Banana bread - format à partager", categorie: "Snack", quantite_vendue: 35, prix_unitaire: 1.7, cout_unitaire: 0.44, stock_initial: 39, seuil_alerte: 4 },
+  { id: "P193", produit: "Madeleine - format à partager", categorie: "Snack", quantite_vendue: 2, prix_unitaire: 2.0, cout_unitaire: 0.66, stock_initial: 22, seuil_alerte: 7 },
+  { id: "P194", produit: "Cake marbré - format à partager", categorie: "Snack", quantite_vendue: 5, prix_unitaire: 3.3, cout_unitaire: 1.12, stock_initial: 40, seuil_alerte: 6 },
+  { id: "P195", produit: "Yaourt nature - format à partager", categorie: "Snack", quantite_vendue: 28, prix_unitaire: 2.2, cout_unitaire: 0.73, stock_initial: 70, seuil_alerte: 13 },
+  { id: "P196", produit: "Fromage blanc - format à partager", categorie: "Snack", quantite_vendue: 55, prix_unitaire: 4.7, cout_unitaire: 2.07, stock_initial: 59, seuil_alerte: 4 },
+  { id: "P197", produit: "Salade de fruits - format à partager", categorie: "Snack", quantite_vendue: 6, prix_unitaire: 2.8, cout_unitaire: 1.15, stock_initial: 30, seuil_alerte: 7 },
+  { id: "P198", produit: "Compote pomme - format à partager", categorie: "Snack", quantite_vendue: 57, prix_unitaire: 4.7, cout_unitaire: 2.07, stock_initial: 67, seuil_alerte: 10 },
+  { id: "P199", produit: "Barre céréales - format à partager", categorie: "Snack", quantite_vendue: 29, prix_unitaire: 1.9, cout_unitaire: 0.53, stock_initial: 47, seuil_alerte: 10 },
+  { id: "P200", produit: "Granola - format à partager", categorie: "Snack", quantite_vendue: 20, prix_unitaire: 3.0, cout_unitaire: 0.99, stock_initial: 25, seuil_alerte: 5 }
+];
+// === FIN DES DONNÉES ==================================================
+
+// --- Formats d'affichage (français), utilisés UNIQUEMENT pour l'affichage
+const fmtEuro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtNombre = new Intl.NumberFormat('fr-FR');
+const fmtPct = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 1 });
+const arrondi2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+const COULEUR_CAT = { Boisson: 'var(--bleu)', Repas: 'var(--rose)', Snack: 'var(--vert)' };
+
+// --- Calculs par produit (formules obligatoires de la fiche)
+function calculerProduit(p) {
+  const recettes = arrondi2(p.quantite_vendue * p.prix_unitaire);
+  const contribution = arrondi2(p.quantite_vendue * (p.prix_unitaire - p.cout_unitaire));
+  const stockRestant = p.stock_initial - p.quantite_vendue;
+  const alerte = stockRestant <= p.seuil_alerte; // inférieur OU égal
+  return { ...p, recettes, contribution, stockRestant, alerte };
+}
+
+// --- État de la page
+const ETAT = { categorie: 'Tous', stock: 'Tous', graphiqueComplet: false };
+const TOP_N = 15;
+
+// Filtre combiné : catégorie puis statut du stock (Tous / Alerte / OK)
+function filtrer(categorie, stock = 'Tous') {
+  return DONNEES
+    .filter(p => categorie === 'Tous' || p.categorie === categorie)
+    .map(calculerProduit)
+    .filter(p => stock === 'Tous' || (stock === 'Alerte' ? p.alerte : !p.alerte));
+}
+
+// Nombre de produits par statut dans la catégorie choisie (affiché sur les boutons)
+function renderComptesStock() {
+  const base = filtrer(ETAT.categorie, 'Tous');
+  const nb = { Tous: base.length, Alerte: base.filter(p => p.alerte).length, OK: base.filter(p => !p.alerte).length };
+  document.querySelectorAll('[data-nbstock]').forEach(el => el.textContent = fmtNombre.format(nb[el.dataset.nbstock]));
+}
+
+function agreger(produits) {
+  return produits.reduce((acc, p) => {
+    acc.recettes += p.recettes;
+    acc.unites += p.quantite_vendue;
+    acc.contribution += p.contribution;
+    acc.stockRestant += p.stockRestant;
+    if (p.alerte) acc.alertes += 1;
+    if (p.stockRestant <= 0) acc.epuises += 1;
+    return acc;
+  }, { recettes: 0, unites: 0, contribution: 0, stockRestant: 0, alertes: 0, epuises: 0 });
+}
+
+function renderIndicateurs(produits, t) {
+  const n = produits.length;
+  document.getElementById('kpi-recettes').textContent = fmtEuro.format(arrondi2(t.recettes));
+  document.getElementById('kpi-unites').textContent = fmtNombre.format(t.unites);
+  document.getElementById('kpi-contribution').textContent = fmtEuro.format(arrondi2(t.contribution));
+  document.getElementById('kpi-alertes').textContent = fmtNombre.format(t.alertes);
+  document.getElementById('kpi-unites-sous').textContent = `${fmtNombre.format(n)} produits affichés`;
+  document.getElementById('kpi-marge').textContent = t.recettes > 0 ? `${fmtPct.format(t.contribution / t.recettes)} des recettes` : '–';
+  document.getElementById('kpi-alertes-sur').textContent = `sur ${fmtNombre.format(n)}`;
+  const lib = ETAT.stock === 'Tous' ? ETAT.categorie : `${ETAT.categorie} · ${ETAT.stock}`;
+  document.querySelectorAll('[data-libcat]').forEach(el => el.textContent = lib);
+}
+
+function renderGraphique(produits) {
+  const conteneur = document.getElementById('graphique');
+  const tries = [...produits].sort((a, b) => b.recettes - a.recettes);
+  const affiches = ETAT.graphiqueComplet ? tries : tries.slice(0, TOP_N);
+  const max = affiches.length ? affiches[0].recettes : 0;
+  const btn = document.getElementById('btn-graphique');
+  btn.hidden = produits.length <= TOP_N;
+  btn.textContent = ETAT.graphiqueComplet ? `Top ${TOP_N}` : `Tout afficher (${produits.length})`;
+  document.getElementById('titre-graphique').textContent =
+    ETAT.graphiqueComplet || produits.length <= TOP_N ? 'Recettes par produit' : `Recettes par produit · Top ${TOP_N}`;
+
+  conteneur.innerHTML = '';
+  affiches.forEach(p => {
+    const pct = max > 0 ? (p.recettes / max) * 100 : 0;
+    const ligne = document.createElement('div');
+    ligne.className = 'barre-ligne';
+    const nom = document.createElement('div');
+    nom.className = 'barre-nom';
+    nom.innerHTML = `<b>${p.id}</b>`;
+    nom.append(p.produit);
+    nom.title = `${p.id} · ${p.produit}`;
+    const piste = document.createElement('div');
+    piste.className = 'barre-piste';
+    const barre = document.createElement('div');
+    barre.className = `barre cat-${p.categorie}`;
+    barre.style.width = pct + '%';
+    const montant = document.createElement('span');
+    montant.className = 'barre-montant';
+    montant.textContent = fmtEuro.format(p.recettes);
+    if (pct > 60) montant.style.right = `calc(${100 - pct}% + 4px)`;
+    else montant.style.left = (pct + 1.5) + '%';
+    piste.append(barre, montant);
+    piste.setAttribute('role', 'img');
+    piste.setAttribute('aria-label', `${p.produit} : ${fmtEuro.format(p.recettes)}`);
+    ligne.append(nom, piste);
+    conteneur.appendChild(ligne);
+  });
+}
+
+function renderStocks(produits, t) {
+  const n = produits.length;
+  const ok = n - t.alertes;
+  const gap = (ok > 0 && t.alertes > 0) ? 3 : 0;            // petit espace entre les deux arcs
+  const pOk = n ? ok / n * 100 : 0;
+  const pAl = n ? t.alertes / n * 100 : 0;
+  const arcOk = document.getElementById('arc-ok');
+  const arcAl = document.getElementById('arc-al');
+  arcOk.setAttribute('stroke-dasharray', `${Math.max(0, pOk - gap)} ${100 - Math.max(0, pOk - gap)}`);
+  arcOk.style.display = ok ? '' : 'none';
+  arcAl.setAttribute('stroke-dasharray', `${Math.max(0, pAl - gap)} ${100 - Math.max(0, pAl - gap)}`);
+  arcAl.setAttribute('stroke-dashoffset', `${-pOk}`);
+  arcAl.style.display = t.alertes ? '' : 'none';
+  document.getElementById('anneau-n').textContent = fmtNombre.format(n);
+  document.getElementById('anneau-label').setAttribute('aria-label', `${ok} produits OK et ${t.alertes} en alerte sur ${n}`);
+  document.getElementById('bulle-al').textContent = `${fmtNombre.format(t.alertes)} en alerte (${n ? fmtPct.format(t.alertes / n) : '0 %'})`;
+
+  document.getElementById('pg-ok-txt').textContent = `${fmtNombre.format(ok)}/${fmtNombre.format(n)}`;
+  document.getElementById('pg-al-txt').textContent = `${fmtNombre.format(t.alertes)}/${fmtNombre.format(n)}`;
+  document.getElementById('pg-ep-txt').textContent = `${fmtNombre.format(t.epuises)}/${fmtNombre.format(n)}`;
+  document.getElementById('pg-ok').style.width = pOk + '%';
+  document.getElementById('pg-al').style.width = pAl + '%';
+  document.getElementById('pg-ep').style.width = (n ? t.epuises / n * 100 : 0) + '%';
+
+  // Produits en alerte, du plus critique au moins critique (stock restant / seuil)
+  const alertes = produits.filter(p => p.alerte)
+    .sort((a, b) => (a.stockRestant / a.seuil_alerte) - (b.stockRestant / b.seuil_alerte) || a.stockRestant - b.stockRestant);
+  document.getElementById('liste-alertes').innerHTML = alertes.length
+    ? alertes.map(p => `
+      <li>
+        <i class="pt" style="background:${COULEUR_CAT[p.categorie] || 'var(--muted)'}"></i>
+        <span class="nom" title="${p.id} · ${p.produit}"><b>${p.id}</b>${p.produit}</span>
+        <span class="niv">${fmtNombre.format(p.stockRestant)} / ${fmtNombre.format(p.seuil_alerte)}</span>
+      </li>`).join('')
+    : '<li class="vide">Aucun produit en alerte pour ces filtres.</li>';
+}
+
+function renderTableau(produits, t) {
+  document.getElementById('tableau-aide').textContent = `${fmtNombre.format(produits.length)} lignes`;
+  document.getElementById('corps-tableau').innerHTML = produits.map(p => `
+    <tr>
+      <td>${p.id}</td>
+      <td>${p.produit}</td>
+      <td><span class="puce"><i style="background:${COULEUR_CAT[p.categorie] || 'var(--muted)'}"></i>${p.categorie}</span></td>
+      <td class="num">${fmtNombre.format(p.quantite_vendue)}</td>
+      <td class="num">${fmtEuro.format(p.recettes)}</td>
+      <td class="num">${fmtEuro.format(p.contribution)}</td>
+      <td class="num">${fmtNombre.format(p.stockRestant)}</td>
+      <td>${p.alerte ? '<span class="statut alerte">Alerte</span>' : '<span class="statut ok">OK</span>'}</td>
+    </tr>`).join('');
+  document.getElementById('pied-tableau').innerHTML = `
+    <tr>
+      <td colspan="3">Total · ${fmtNombre.format(produits.length)} produits affichés</td>
+      <td class="num">${fmtNombre.format(t.unites)}</td>
+      <td class="num">${fmtEuro.format(arrondi2(t.recettes))}</td>
+      <td class="num">${fmtEuro.format(arrondi2(t.contribution))}</td>
+      <td class="num">${fmtNombre.format(t.stockRestant)}</td>
+      <td>${fmtNombre.format(t.alertes)} en alerte</td>
+    </tr>`;
+}
+
+// --- Rendu global : une seule source de vérité pour tous les éléments
+function render() {
+  const produits = filtrer(ETAT.categorie, ETAT.stock);
+  const totaux = agreger(produits);
+  renderComptesStock();
+  renderIndicateurs(produits, totaux);
+  renderGraphique(produits);
+  renderStocks(produits, totaux);
+  renderTableau(produits, totaux);
+  document.querySelectorAll('.filtre').forEach(b =>
+    b.setAttribute('aria-pressed', b.dataset.cat === ETAT.categorie ? 'true' : 'false'));
+  document.querySelectorAll('.filtre-stock').forEach(b =>
+    b.setAttribute('aria-pressed', b.dataset.stock === ETAT.stock ? 'true' : 'false'));
+  const libStock = { Tous: 'tous stocks', Alerte: 'stocks en alerte', OK: 'stocks OK' }[ETAT.stock];
+  document.getElementById('info-filtre').textContent =
+    `Catégorie : ${ETAT.categorie} · ${libStock} · ${fmtNombre.format(produits.length)} produits affichés`;
+}
+
+// --- Interactions
+document.querySelectorAll('.filtre').forEach(b => b.addEventListener('click', () => {
+  ETAT.categorie = b.dataset.cat;
+  render();
+}));
+document.querySelectorAll('.filtre-stock').forEach(b => b.addEventListener('click', () => {
+  ETAT.stock = b.dataset.stock;
+  render();
+}));
+document.getElementById('btn-reinit').addEventListener('click', () => {
+  ETAT.categorie = 'Tous';
+  ETAT.stock = 'Tous';
+  ETAT.graphiqueComplet = false;
+  render();
+});
+document.getElementById('btn-graphique').addEventListener('click', () => {
+  ETAT.graphiqueComplet = !ETAT.graphiqueComplet;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

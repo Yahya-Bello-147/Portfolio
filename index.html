@@ -97,6 +97,12 @@ nav a{text-decoration:none;font-size:15px;opacity:.85;padding:10px 0}nav a:hover
 .cr em{font-style:normal;color:#fff;text-align:right;white-space:nowrap}
 .flow-n{margin:16px 0 0;font-size:12.5px;color:#8a949c}
 @media(max-width:520px){.cr{grid-template-columns:minmax(0,1fr) 3em}.cr span{grid-column:1/-1}}
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.shot figcaption{margin-top:10px;font-size:14px;color:var(--soft)}.shot figcaption a{font-weight:600;color:var(--ink)}
+.sk .tools li{background:var(--bg)}
+.sk.main{border:2px solid var(--ink)}
+.method{margin:18px 0 0;color:var(--soft);font-size:15px}
 /* parcours + skills */
 .band.alt{background:var(--panel)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
@@ -107,7 +113,7 @@ nav a{text-decoration:none;font-size:15px;opacity:.85;padding:10px 0}nav a:hover
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .sk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
 .sk h3{font-size:18px;margin-bottom:10px}
-.sk p{margin:0;color:var(--soft);font-size:15px}
+.sk h3{margin-bottom:12px}
 footer{background:var(--deep);color:#eef1f3}
 footer h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}
 footer p{color:#a3adb5;max-width:36em}
@@ -119,7 +125,7 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b><i></i>Yahya Bello</b><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b><i></i>Yahya Bello</b><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band"><div class="wrap hero">
  <div>
@@ -131,23 +137,40 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
   </ul>
   <div class="btns"><a class="btn main" href="#projets">Voir mes projets</a><a class="btn" href="#contact">Me contacter</a></div>
  </div>
- <div class="board" aria-label="Chiffres réels de mes projets">
-  <div class="board-top"><span>Mes projets en chiffres</span><span class="live"><i></i>Données réelles</span></div>
-  <div class="big"><strong>135</strong><span><b>tests automatiques</b>vérifient CampusLink à chaque changement, en ligne depuis le 1er octobre 2026</span></div>
-  <div class="tiles">
-   <div class="tile"><strong>6</strong><span>campus reliés par CampusLink</span></div>
-   <div class="tile"><strong>2</strong><span>IA cadrées dans CampusLink</span></div>
-   <div class="tile"><strong>0</strong><span>clé secrète dans le code</span></div>
-   <div class="tile"><strong>8</strong><span>étapes dans l'agent Rebond</span></div>
-   <div class="tile"><strong>0 €</strong><span>d'outils par mois pour Rebond</span></div>
-   <div class="tile"><strong>3</strong><span>semaines pour lancer Rebond</span></div>
-  </div>
-  <p class="src">Sources : dépôts GitHub et dossiers de projet.</p>
- </div>
+ <figure class="shot">
+  <a href="projets/campus-cafe.html"><img src="images/campus-cafe.png" alt="Tableau de bord Campus Café : recettes, unités vendues, contribution, alertes de stock, top 15 des produits et état des stocks" width="1280" height="910"></a>
+  <figcaption>Campus Café · un de mes tableaux de bord (données fictives). <a href="projets/campus-cafe.html">L'ouvrir</a></figcaption>
+ </figure>
 </div></header>
+
+<section class="band alt" id="competences"><div class="wrap">
+ <div class="head"><h2>Ce que je sais faire en data</h2><p>Mon métier, c'est l'analyse de données et les tableaux de bord. L'IA vient en plus.</p></div>
+ <div class="skills">
+  <div class="sk main"><h3>Analyse et tableaux de bord</h3><ul class="tools"><li>Power BI (certifié Microsoft)</li><li>Excel</li><li>Indicateurs clés (KPI)</li><li>Data visualisation</li></ul></div>
+  <div class="sk main"><h3>Données et programmation</h3><ul class="tools"><li>SQL</li><li>Python (pandas)</li><li>Snowflake</li><li>AWS (S3)</li><li>Supabase</li></ul></div>
+  <div class="sk"><h3>Automatisation</h3><ul class="tools"><li>Power Automate</li><li>Power Apps</li><li>Dynamics 365</li></ul></div>
+  <div class="sk"><h3>En plus : IA</h3><ul class="tools"><li>Agents IA</li><li>Claude</li><li>Google AI (Gemini)</li></ul></div>
+ </div>
+ <p class="method">Méthode : Agile · Outils : GitHub, Vercel</p>
+</div></section>
 
 <section class="band" id="projets"><div class="wrap">
  <div class="head"><h2>Mes projets</h2><p>Pour chaque projet : le problème, ce que j'ai construit, les outils et le résultat.</p></div>
+
+ <article class="proj">
+  <div>
+   <p class="tag">Tableau de bord · Analyse des ventes et des stocks</p>
+   <h3>Campus Café : suivre les ventes et les stocks d'un coup d'œil</h3>
+   <dl>
+    <div><dt>Le problème</dt><dd>Un café doit savoir chaque soir ce qui se vend, ce qui rapporte, et quels produits vont manquer.</dd></div>
+    <div><dt>Ce que j'ai construit</dt><dd>Un tableau de bord interactif sur 200 produits : 4 indicateurs clés, le top 15 des recettes, l'état des stocks, la liste des alertes et un tableau détaillé. On filtre par catégorie et par état du stock.</dd></div>
+    <div><dt>Compétences</dt><dd><ul class="tools"><li>Indicateurs clés (KPI)</li><li>Data visualisation</li><li>Calculs de marge</li><li>Gestion de stock</li><li>HTML, CSS, JavaScript</li></ul></dd></div>
+    <div class="res"><dt>Résultat</dt><dd>Chaque indicateur est défini clairement : recettes, contribution (recettes moins coûts directs), alerte quand le stock passe sous le seuil. Les chiffres sont calculés, jamais saisis à la main. Données fictives.</dd></div>
+   </dl>
+   <div class="links"><a href="projets/campus-cafe.html">Ouvrir le tableau de bord</a></div>
+  </div>
+  <img src="images/campus-cafe.png" alt="Capture du tableau de bord Campus Café" width="1280" height="910" loading="lazy">
+ </article>
 
  <article class="proj">
   <div>
@@ -155,7 +178,7 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
    <h3>Rebond : un agent qui relance les clients au bon moment</h3>
    <dl>
     <div><dt>Le problème</dt><dd>Beaucoup de clients ne rachètent pas l'année suivante. Souvent, personne ne les a relancés au bon moment.</dd></div>
-    <div><dt>Ce que j'ai construit</dt><dd>Chaque lundi, l'agent lit les ventes HubSpot, calcule un score de risque, écrit une relance adaptée et la propose à l'équipe. Rien ne part sans son accord. Ensuite, il lit les réponses et les range.</dd></div>
+    <div><dt>Ce que j'ai construit</dt><dd>Chaque lundi, une requête SQL repère les clients à risque et calcule un score sur 100. Puis l'agent écrit une relance adaptée et la propose à l'équipe. Rien ne part sans son accord. Ensuite, il lit les réponses et les range.</dd></div>
     <div><dt>Outils</dt><dd><ul class="tools"><li>Python</li><li>SQL</li><li>Supabase</li><li>Next.js</li><li>HubSpot API</li><li>Gmail</li><li>Resend</li><li>Vercel</li></ul></dd></div>
     <div class="res"><dt>Résultat</dt><dd>Un agent prêt à l'emploi : chaque raison du score est affichée, et l'humain décide toujours. 0 € d'outils par mois, 3 semaines pour démarrer.</dd></div>
    </dl>
@@ -197,7 +220,7 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
    <h3>Market Report : un rapport de marché en quelques minutes</h3>
    <dl>
     <div><dt>Le problème</dt><dd>Faire une étude de marché à l'export prend des jours : chercher les chiffres, faire les graphiques, écrire l'analyse.</dd></div>
-    <div><dt>Ce que j'ai construit</dt><dd>Une application web. On choisit un secteur et des pays. Elle lit les données publiques UN Comtrade, l'IA écrit l'analyse, puis elle crée un rapport PDF et un fichier Excel de 5 onglets. Un 2e module classe les pays selon 5 critères pour trouver les meilleures opportunités.</dd></div>
+    <div><dt>Ce que j'ai construit</dt><dd>Une application web. On choisit un secteur et des pays. Elle récupère les données publiques UN Comtrade, les nettoie avec pandas, calcule les parts de marché et la croissance, crée les graphiques, puis un rapport PDF et un fichier Excel de 5 onglets. L'IA écrit seulement le texte d'analyse. Un 2e module classe les pays selon 5 critères pour trouver les meilleures opportunités.</dd></div>
     <div><dt>Outils</dt><dd><ul class="tools"><li>Python</li><li>Flask</li><li>pandas</li><li>API UN Comtrade</li><li>API Banque mondiale</li><li>API Claude</li><li>matplotlib</li><li>WeasyPrint</li><li>openpyxl</li></ul></dd></div>
     <div class="res"><dt>Résultat</dt><dd>Le parcours complet marche de bout en bout : formulaire, vraies données, texte IA, graphiques, PDF et Excel. Si une source ne répond pas, le rapport se génère quand même.</dd></div>
    </dl>
@@ -246,15 +269,7 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
  </div>
 </div></section>
 
-<section class="band" id="competences"><div class="wrap">
- <div class="head"><h2>Mes compétences</h2></div>
- <div class="skills">
-  <div class="sk"><h3>Data et BI</h3><p>Power BI (certifié Microsoft), Excel, SQL, Python, Snowflake</p></div>
-  <div class="sk"><h3>Automatisation</h3><p>Power Automate, Power Apps, Dynamics 365</p></div>
-  <div class="sk"><h3>IA</h3><p>Agents IA, Claude, Google AI (Gemini)</p></div>
-  <div class="sk"><h3>Cloud et méthode</h3><p>AWS (S3), Supabase, Vercel, GitHub, Agile</p></div>
- </div>
-</div></section>
+
 
 <footer class="band" id="contact"><div class="wrap">
  <h2>Travaillons ensemble.</h2>
