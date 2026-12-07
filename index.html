@@ -174,6 +174,31 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
 
  <article class="proj">
   <div>
+   <p class="tag">Data et IA · Projet personnel</p>
+   <h3>Market Report : un rapport de marché en quelques minutes</h3>
+   <dl>
+    <div><dt>Le problème</dt><dd>Faire une étude de marché à l'export prend des jours : chercher les chiffres, faire les graphiques, écrire l'analyse.</dd></div>
+    <div><dt>Ce que j'ai construit</dt><dd>Une application web. On choisit un secteur et des pays. Elle récupère les données publiques UN Comtrade, les nettoie avec pandas, calcule les parts de marché et la croissance, crée les graphiques, puis un rapport PDF et un fichier Excel de 5 onglets. L'IA écrit seulement le texte d'analyse. Un 2e module classe les pays selon 5 critères pour trouver les meilleures opportunités.</dd></div>
+    <div><dt>Outils</dt><dd><ul class="tools"><li>Python</li><li>Flask</li><li>pandas</li><li>API UN Comtrade</li><li>API Banque mondiale</li><li>API Claude</li><li>matplotlib</li><li>WeasyPrint</li><li>openpyxl</li></ul></dd></div>
+    <div class="res"><dt>Résultat</dt><dd>Le parcours complet marche de bout en bout : formulaire, vraies données, texte IA, graphiques, PDF et Excel. Si une source ne répond pas, le rapport se génère quand même.</dd></div>
+   </dl>
+   <div class="links"><a href="https://market-report-app.onrender.com/">Voir le site</a></div>
+  </div>
+  <div class="flow" aria-label="Les 5 critères du classement des pays">
+   <p class="flow-t">Comment je classe les pays</p>
+   <div class="crit">
+    <div class="cr"><span>Taille du marché</span><div><i style="width:100%"></i></div><em>25 %</em></div>
+    <div class="cr"><span>Croissance sur 5 ans</span><div><i style="width:80%"></i></div><em>20 %</em></div>
+    <div class="cr"><span>Ouverture à la concurrence</span><div><i style="width:80%"></i></div><em>20 %</em></div>
+    <div class="cr"><span>Santé économique (PIB)</span><div><i style="width:80%"></i></div><em>20 %</em></div>
+    <div class="cr"><span>Dynamique récente</span><div><i style="width:60%"></i></div><em>15 %</em></div>
+   </div>
+   <p class="flow-n">Sources publiques : UN Comtrade et Banque mondiale. Concurrence mesurée par l'indice HHI.</p>
+  </div>
+ </article>
+
+ <article class="proj">
+  <div>
    <p class="tag">Agent IA · Projet IA WEEK pour une vraie entreprise</p>
    <h3>Rebond : un agent qui relance les clients au bon moment</h3>
    <dl>
@@ -212,31 +237,6 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
    <div class="links"><a href="https://entraide-campus-eight.vercel.app/">Voir le site</a><a href="https://github.com/Yahya-Bello-147/entraide-campus">Voir le code sur GitHub</a></div>
   </div>
   <img src="images/campuslink.png" alt="CampusLink : trouver, comprendre, protéger. 8 catégories, 6 campus ESP" width="1200" height="675" loading="lazy">
- </article>
-
- <article class="proj">
-  <div>
-   <p class="tag">Data et IA · Projet personnel</p>
-   <h3>Market Report : un rapport de marché en quelques minutes</h3>
-   <dl>
-    <div><dt>Le problème</dt><dd>Faire une étude de marché à l'export prend des jours : chercher les chiffres, faire les graphiques, écrire l'analyse.</dd></div>
-    <div><dt>Ce que j'ai construit</dt><dd>Une application web. On choisit un secteur et des pays. Elle récupère les données publiques UN Comtrade, les nettoie avec pandas, calcule les parts de marché et la croissance, crée les graphiques, puis un rapport PDF et un fichier Excel de 5 onglets. L'IA écrit seulement le texte d'analyse. Un 2e module classe les pays selon 5 critères pour trouver les meilleures opportunités.</dd></div>
-    <div><dt>Outils</dt><dd><ul class="tools"><li>Python</li><li>Flask</li><li>pandas</li><li>API UN Comtrade</li><li>API Banque mondiale</li><li>API Claude</li><li>matplotlib</li><li>WeasyPrint</li><li>openpyxl</li></ul></dd></div>
-    <div class="res"><dt>Résultat</dt><dd>Le parcours complet marche de bout en bout : formulaire, vraies données, texte IA, graphiques, PDF et Excel. Si une source ne répond pas, le rapport se génère quand même.</dd></div>
-   </dl>
-   <div class="links"><a href="https://market-report-app.onrender.com/">Voir le site</a></div>
-  </div>
-  <div class="flow" aria-label="Les 5 critères du classement des pays">
-   <p class="flow-t">Comment je classe les pays</p>
-   <div class="crit">
-    <div class="cr"><span>Taille du marché</span><div><i style="width:100%"></i></div><em>25 %</em></div>
-    <div class="cr"><span>Croissance sur 5 ans</span><div><i style="width:80%"></i></div><em>20 %</em></div>
-    <div class="cr"><span>Ouverture à la concurrence</span><div><i style="width:80%"></i></div><em>20 %</em></div>
-    <div class="cr"><span>Santé économique (PIB)</span><div><i style="width:80%"></i></div><em>20 %</em></div>
-    <div class="cr"><span>Dynamique récente</span><div><i style="width:60%"></i></div><em>15 %</em></div>
-   </div>
-   <p class="flow-n">Sources publiques : UN Comtrade et Banque mondiale. Concurrence mesurée par l'indice HHI.</p>
-  </div>
  </article>
 
  <article class="proj">
