@@ -4,162 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yahya Bello · Data Analyst</title>
+<meta name="claude:search" content="Portfolio de Data Analyst et Power BI Developer : grand titre d'accueil, chiffres clés, compétences en cartes et cinq projets détaillés (tableau de bord, rapport de marché, agent IA, application web). Style pêche, violet et rose avec des cartes blanches qui flottent. Aussi : CV en ligne, site personnel.">
 <meta name="description" content="Yahya Bello, Data Analyst et Power BI Developer. Disponible en CDI dès septembre 2027, avec une mobilité nationale et internationale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calme, précis, professionnel ; un analyste qui montre des preuves.
-   IDEA: le portfolio se lit comme un tableau de bord de salle de contrôle.
-   PICTURE: un panneau de lecture avec les vrais chiffres de ses projets.
-   COLOUR and TYPE: acier #d5dbe0, noir, blanc, rouge alarme #e8251a ; Inter Tight + Inter.
-   LAYOUT: un grand panneau dominant, puis des bandes fines empilées. */
+/* Style repris de CampusLink : fond pêche, cartes blanches qui flottent, violet, boutons roses, titres indigo, or. */
 :root{color-scheme:light dark;
- --bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#1f2327);--ink:light-dark(#0d0f11,#eef1f3);
- --soft:light-dark(#4a535b,#a3adb5);--line:light-dark(#b9c2c9,#30363c);--red:#e8251a;--deep:light-dark(#0d0f11,#0b0d0f)}
+ --bg:light-dark(#fdeee6,#1d1726);--card:light-dark(#ffffff,#2a2235);--ink:light-dark(#2d2838,#f4eef8);
+ --soft:light-dark(#6b6577,#b9afc6);--line:light-dark(#eadfe6,#3b3148);--violet:#8e66b8;--rose:#ef476f;
+ --indigo:light-dark(#4f5fb0,#aab4f0);--or:#ffd166;--tint:light-dark(#f6eef8,#33293f);--glow:light-dark(#f3e3fb,#33254a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.08;text-wrap:balance;margin:0}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
-nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:0 max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
-nav b{font-family:"Inter Tight";font-size:17px;margin-right:auto}
-nav b i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;font-style:normal}
-nav a{text-decoration:none;font-size:15px;opacity:.85;padding:10px 0}nav a:hover{opacity:1}
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(38px,5.4vw,60px)}
-.role{font-size:clamp(19px,2vw,23px);font-weight:600;margin:14px 0 18px}
-.lead{color:var(--soft);font-size:17px;max-width:34em;margin:0 0 24px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
-.facts li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+:focus-visible{outline:3px solid rgb(142 102 184/.6);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:clamp(40px,6vw,84px) 0}
+.kicker{font-size:14px;font-weight:700;color:var(--violet);margin:0 0 6px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:28px}
+.head h2{font-size:clamp(30px,4vw,44px);color:var(--indigo)}
+.head p.sub{color:var(--soft);margin:8px 0 0;max-width:36em}
+.card{background:var(--card);border-radius:22px;box-shadow:0 10px 30px rgb(142 102 184/.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--rose);color:#fff;box-shadow:0 8px 20px rgb(239 71 111/.3)}.btn.main:hover{filter:brightness(1.08)}
+.btn.line{background:var(--card);border:1.5px solid var(--line)}.btn.line:hover{border-color:#d6c2e6}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.pill.v{background:rgb(142 102 184/.14);color:var(--violet)}.pill.i{background:rgb(79 95 176/.12);color:var(--indigo)}
+.pill.r{background:rgb(239 71 111/.12);color:var(--rose)}.pill.o{background:rgb(255 209 102/.35);color:light-dark(#7a5a00,#ffd166)}
+/* menu */
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--violet);color:#fff;font-style:normal;font-size:15px}
+nav a.l{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);padding:10px 0}nav a.l:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+/* accueil */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1100px 600px at 85% 10%,var(--glow) 0%,transparent 62%);padding-top:clamp(24px,4vw,48px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.who span.card{padding:10px 16px;font-weight:800;color:var(--violet);border-radius:16px}
+.who small{font-size:14px;font-weight:700;color:var(--soft);line-height:1.35}
+.hero h1{font-size:clamp(42px,6.6vw,76px);line-height:.98;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--violet),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--soft);font-size:18px;max-width:31em;margin:20px 0 26px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn.main{background:var(--ink);color:var(--bg)}
-.btn:focus-visible,nav a:focus-visible,.links a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-/* readout panel */
-.board{background:var(--deep);color:#eef1f3;border-radius:14px;padding:clamp(18px,2.4vw,28px);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
-.board-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a3adb5;margin-bottom:16px}
-.live{display:flex;align-items:center;gap:8px}.live i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.25}}
-.big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:end;padding-bottom:18px;border-bottom:1px solid #30363c}
-.big strong{font-family:"Inter Tight";font-size:clamp(56px,7vw,88px);line-height:.9;color:#fff}
-.big span{color:#a3adb5;font-size:14px}
-.big span b{color:#fff;display:block;font-size:15px}
-.bars{margin:18px 0 6px;display:grid;gap:12px}
-.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:13px;color:#a3adb5}
-.bar div{height:12px;background:#2a2f34;border-radius:3px;overflow:hidden}
-.bar div i{display:block;height:100%;background:#eef1f3;border-radius:3px}
-.bar.hot div i{background:var(--red)}
-.bar em{font-style:normal;text-align:right;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
-.tile{background:#1f2327;border-radius:8px;padding:12px}
-.tile strong{display:block;font-family:"Inter Tight";font-size:26px;color:#fff;white-space:nowrap}
-.tile span{font-size:12.5px;color:#a3adb5;line-height:1.35;display:block}
-.src{font-size:12.5px;color:#8a949c;margin-top:12px}
-/* sections */
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}
-.head h2{font-size:clamp(30px,3.6vw,44px)}
-.head p{color:var(--soft);margin:0;max-width:30em}
-.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);background:var(--panel);border-radius:14px;padding:clamp(18px,2.6vw,32px);margin-bottom:20px;border:1px solid var(--line)}
-.proj img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
-.proj .tag{font-size:13px;color:var(--soft);font-weight:600;margin-bottom:6px}
-.proj h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
-.proj dl{margin:0;display:grid;gap:12px}
-.proj dt{font-weight:600;font-size:14px}
-.proj dd{margin:2px 0 0;color:var(--soft)}
-.res{border-left:3px solid var(--red);padding-left:12px}
-.res dd{color:var(--ink)}
+.figs{display:flex;flex-wrap:wrap;gap:14px 32px;margin:30px 0 0}
+.figs div{display:flex;flex-direction:column}
+.figs dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
+.figs dt{order:2;font-size:14px;font-weight:600;color:var(--soft)}
+/* scène 3D */
+.scene{position:relative;height:500px;perspective:1400px}
+.blob{position:absolute;top:60px;left:12%;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c7aee0,#8e66b8);opacity:.5;filter:blur(2px)}
+.fl{position:absolute;background:var(--card);border-radius:22px;padding:14px;box-shadow:0 30px 60px rgb(63 34 110/.28),0 6px 14px rgb(63 34 110/.12)}
+.fl.shot{display:block;top:30px;left:0;width:min(470px,96%);padding:10px;transform:rotateX(12deg) rotateY(-20deg) rotateZ(-3deg)}
+.fl.shot img{display:block;width:100%;height:auto;border-radius:14px}
+.fl.a{top:300px;left:52%;width:250px;transform:rotateX(10deg) rotateY(-18deg) rotateZ(3deg)}
+.fl.b{top:380px;left:4%;width:265px;display:flex;align-items:center;gap:12px;transform:rotateX(12deg) rotateY(-24deg) rotateZ(-1deg)}
+.fl p{margin:0}.fl b{display:block;font-size:14.5px}.fl small{font-size:12.5px;color:var(--soft);font-weight:600}
+.dot{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;font-weight:800}
+.bars{display:grid;gap:7px;margin-top:10px}
+.bars div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px;align-items:center;font-size:12px;font-weight:600;color:var(--soft)}
+.bars i{display:block;height:9px;border-radius:9px;background:var(--violet)}.bars div:first-child i{background:var(--rose)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes f1{50%{translate:0 -14px}}@keyframes f2{50%{translate:0 -10px}}@keyframes f3{50%{translate:0 -16px}}
+ .fl.shot{animation:f1 7s ease-in-out infinite}.fl.a{animation:f2 6s ease-in-out infinite}.fl.b{animation:f3 8s ease-in-out infinite}
+ @keyframes run{to{transform:translateX(-50%)}}.run{animation:run 30s linear infinite}.run.rev{animation-direction:reverse;animation-duration:36s}}
+/* bandes qui défilent */
+.ribbons{overflow:hidden;padding:18px 0;margin:8px 0 0;user-select:none}
+.rb{display:flex;width:max-content;color:#fff;font-weight:800;white-space:nowrap}
+.rb span{padding:0 20px}.rb span::after{content:"✦";color:var(--or);margin-left:40px;margin-right:-20px}
+.r1{background:#2d2838;transform:rotate(-2deg);padding:14px 0;font-size:clamp(20px,2.6vw,28px);margin:0 -30px}
+.r2{background:var(--violet);transform:rotate(1.5deg);padding:10px 0;margin:12px -30px 0;font-size:clamp(16px,2vw,20px)}
+.r2 .rb span::after{content:"●"}
+/* compétences */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sk{padding:22px}
+.sk h3{font-size:18px;margin-bottom:12px}
+.sk.top{outline:2px solid var(--violet);outline-offset:-2px}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.tools li{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 9px}
-.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px}
-.links a{font-weight:600;text-underline-offset:4px}
-.noimg{display:grid;place-items:center;min-height:220px;border-radius:8px;background:var(--deep);color:#a3adb5;text-align:center;padding:24px;font-size:14px}
-.noimg strong{display:block;font-family:"Inter Tight";color:#fff;font-size:22px;margin-bottom:6px}
-.flow{align-self:start;background:var(--deep);color:#eef1f3;border-radius:10px;padding:20px}
-.flow-t{margin:0 0 14px;font-family:"Inter Tight";font-weight:600;font-size:18px}
-.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:f}
-.flow li{counter-increment:f;background:#1f2327;border-radius:8px;padding:10px 12px;font-size:13.5px;color:#a3adb5;line-height:1.35}
-.flow li b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
-.flow li b::before{content:counter(f) ". ";color:#8a949c}
-.flow li.me{background:#eef1f3;color:#4a535b}.flow li.me b{color:#0d0f11}
-.flow li.end{background:var(--red);color:#fff}.flow li.end b{color:#fff}.flow li.end b::before{color:#fff}
-.mail{font-size:clamp(18px,2.4vw,24px);font-weight:600;color:#fff;margin:0 0 20px;overflow-wrap:anywhere}
-.todo{font-weight:600;color:#fff;background:rgba(232,37,26,.25);display:inline-block;padding:6px 12px;border-radius:6px}
-.crit{display:grid;gap:12px}
-.cr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13.5px;color:#a3adb5}
-.cr div{height:12px;background:#2a2f34;border-radius:3px;overflow:hidden}.cr div i{display:block;height:100%;background:#eef1f3}
-.cr:first-child div i{background:var(--red)}
-.cr em{font-style:normal;color:#fff;text-align:right;white-space:nowrap}
-.flow-n{margin:16px 0 0;font-size:12.5px;color:#8a949c}
-@media(max-width:520px){.cr{grid-template-columns:minmax(0,1fr) 3em}.cr span{grid-column:1/-1}}
-.shot{margin:0}
-.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
-.shot figcaption{margin-top:10px;font-size:14px;color:var(--soft)}.shot figcaption a{font-weight:600;color:var(--ink)}
-.sk .tools li{background:var(--bg)}
-.sk.main{border:2px solid var(--ink)}
+.tools li{font-size:13px;font-weight:600;background:var(--tint);border-radius:999px;padding:3px 11px}
 .method{margin:18px 0 0;color:var(--soft);font-size:15px}
-/* parcours + skills */
-.band.alt{background:var(--panel)}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
-.cols h3{font-size:22px;margin-bottom:14px}
-.line{list-style:none;margin:0;padding:0}
-.line li{padding:14px 0;border-top:1px solid var(--line)}
-.line b{display:block}.line li{font-size:16px}.line span{color:var(--soft);font-size:15px}
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.sk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
-.sk h3{font-size:18px;margin-bottom:10px}
-.sk h3{margin-bottom:12px}
-footer{background:var(--deep);color:#eef1f3}
-footer h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}
-footer p{color:#a3adb5;max-width:36em}
-footer .btn{border-color:#eef1f3;color:#eef1f3}footer .btn.main{background:#eef1f3;color:#0d0f11}
-footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
-@media(max-width:900px){.hero,.proj,.cols{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}nav a{display:none}}
-@media(max-width:520px){.skills,.tiles,.big{grid-template-columns:minmax(0,1fr)}.board-top{flex-wrap:wrap;gap:6px}.bar{grid-template-columns:minmax(0,1fr) 3.2em}.bar span{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live i{animation:none}}
+/* projets */
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,34px);margin-bottom:22px;transition:transform .25s,box-shadow .25s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.proj:hover{transform:translateY(-4px);box-shadow:0 26px 50px rgb(63 34 110/.18)}}
+.proj .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.proj h3{font-size:clamp(24px,2.8vw,32px);color:var(--indigo);margin-bottom:16px}
+.proj dl{margin:0;display:grid;gap:12px}
+.proj dt{font-weight:700;font-size:14px}
+.proj dd{margin:2px 0 0;color:var(--soft)}
+.res{background:var(--tint);border-radius:16px;padding:12px 16px}.res dd{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.links .btn{min-height:44px;padding:0 18px;font-size:14.5px}
+.proj img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px rgb(63 34 110/.18)}
+.panel{align-self:start;background:var(--violet);color:#fff;border-radius:20px;padding:22px}
+.panel-t{margin:0 0 14px;font-weight:800;font-size:18px}
+.panel ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:f}
+.panel li{counter-increment:f;background:rgb(255 255 255/.14);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.35;color:#f1e9f8}
+.panel li b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
+.panel li b::before{content:counter(f) ". ";color:var(--or)}
+.panel li.me{background:#fff;color:#6b6577}.panel li.me b{color:#2d2838}
+.panel li.end{background:var(--rose)}
+.crit{display:grid;gap:12px}
+.cr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13.5px;color:#f1e9f8}
+.cr div{height:12px;background:rgb(255 255 255/.18);border-radius:12px;overflow:hidden}.cr div i{display:block;height:100%;background:#fff;border-radius:12px}
+.cr:first-child div i{background:var(--or)}
+.cr em{font-style:normal;color:#fff;font-weight:700;text-align:right;white-space:nowrap}
+.panel-n{margin:16px 0 0;font-size:12.5px;color:#e6d9f2}
+.noimg{display:grid;place-items:center;min-height:230px;border-radius:20px;background:var(--tint);color:var(--soft);text-align:center;padding:24px;font-size:14.5px}
+.noimg strong{display:block;color:var(--indigo);font-size:22px;margin-bottom:6px}
+/* parcours */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.cols .card{padding:26px}
+.cols h3{font-size:22px;margin-bottom:8px;color:var(--indigo)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:14px 0 14px 26px;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl li::before{content:"";position:absolute;left:2px;top:22px;width:11px;height:11px;border-radius:50%;background:var(--violet)}
+.tl li:first-child::before{background:var(--rose)}
+.tl b{display:block}.tl span{color:var(--soft);font-size:15px}
+/* contact */
+footer{background:var(--violet);color:#fff;position:relative;overflow:hidden}
+footer .wrap{padding-top:clamp(44px,6vw,80px);padding-bottom:28px}
+footer h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:12px}
+footer p{color:#f1e9f8;max-width:36em;font-size:17px}
+.mail{font-size:clamp(18px,2.4vw,24px);font-weight:800;color:#fff;margin:18px 0 22px;overflow-wrap:anywhere}
+footer .btn.line{background:transparent;border-color:rgb(255 255 255/.6);color:#fff}
+footer small{display:block;margin-top:48px;color:#e6d9f2;font-size:13px}
+footer svg{position:absolute;right:-40px;top:-30px;width:360px;opacity:.25;pointer-events:none}
+@media(max-width:980px){.hero .wrap,.proj,.cols{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}nav a.l{display:none}
+ .scene{height:auto;perspective:none}.blob,.fl.a,.fl.b{display:none}.fl.shot{position:static;transform:none;width:100%;animation:none}}
+@media(max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}.panel ol{grid-template-columns:minmax(0,1fr)}.cr{grid-template-columns:minmax(0,1fr) 3em}.cr span{grid-column:1/-1}.who small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b><i></i>Yahya Bello</b><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap">
+ <a class="logo" href="#"><i>YB</i>Yahya Bello</a>
+ <a class="l" href="#competences">Compétences</a><a class="l" href="#projets">Projets</a><a class="l" href="#parcours">Parcours</a>
+ <a class="btn main" href="#contact">Me contacter</a>
+</div></nav>
 
-<header class="band"><div class="wrap hero">
+<header class="hero"><div class="wrap">
  <div>
-  <h1>Je transforme vos données en décisions.</h1>
-  <p class="role">Data Analyst · Power BI Developer</p>
+  <div class="who"><span class="card">Data Analyst</span><small>Power BI Developer<br>CDI dès septembre 2027</small></div>
+  <h1>Je transforme vos données en <em>décisions.</em></h1>
   <p class="lead">Je construis des tableaux de bord, j'automatise les rapports et je crée des agents IA utiles pour de vraies entreprises.</p>
-  <ul class="facts">
-   <li>CDI dès septembre 2027</li><li>Mobilité nationale et internationale</li><li>Certifié Microsoft Power BI</li><li>FR · EN C1 · ES · AR</li>
-  </ul>
-  <div class="btns"><a class="btn main" href="#projets">Voir mes projets</a><a class="btn" href="#contact">Me contacter</a></div>
+  <div class="btns"><a class="btn main" href="#projets">Voir mes projets →</a><a class="btn line" href="projets/campus-cafe.html">Ouvrir un tableau de bord</a></div>
+  <dl class="figs">
+   <div><dt>projets présentés</dt><dd>5</dd></div>
+   <div><dt>certifié Microsoft</dt><dd>Power BI</dd></div>
+   <div><dt>langues (EN C1)</dt><dd>4</dd></div>
+   <div><dt>disponible en CDI</dt><dd>Sept. 2027</dd></div>
+  </dl>
  </div>
- <figure class="shot">
-  <a href="projets/campus-cafe.html"><img src="images/campus-cafe.png" alt="Tableau de bord Campus Café : recettes, unités vendues, contribution, alertes de stock, top 15 des produits et état des stocks" width="1280" height="910"></a>
-  <figcaption>Campus Café · un de mes tableaux de bord (données fictives). <a href="projets/campus-cafe.html">L'ouvrir</a></figcaption>
- </figure>
-</div></header>
+ <div class="scene">
+  <div class="blob" aria-hidden="true"></div>
+  <a class="fl shot" href="projets/campus-cafe.html"><img src="images/campus-cafe.png" alt="Tableau de bord Campus Café : recettes, unités vendues, contribution, alertes de stock, top 15 des produits et état des stocks" width="1280" height="910"></a>
+  <div class="fl a" aria-hidden="true">
+   <p><b>Top des recettes</b><small>Campus Café · données fictives</small></p>
+   <div class="bars"><div>Produit A<i style="width:100%"></i></div><div>Produit B<i style="width:78%"></i></div><div>Produit C<i style="width:61%"></i></div></div>
+  </div>
+  <div class="fl b" aria-hidden="true">
+   <span class="dot pill o">!</span>
+   <p><b>Alerte stock</b><small>Calculée quand le stock passe sous le seuil</small></p>
+  </div>
+ </div>
+</div>
+ <div class="ribbons" aria-hidden="true">
+  <div class="r1"><div class="rb run"></div></div>
+  <div class="r2"><div class="rb run rev"></div></div>
+ </div>
+</header>
 
-<section class="band alt" id="competences"><div class="wrap">
- <div class="head"><h2>Ce que je sais faire en data</h2><p>Mon métier, c'est l'analyse de données et les tableaux de bord. L'IA vient en plus.</p></div>
+<section id="competences"><div class="wrap">
+ <div class="head"><div><p class="kicker">Mon métier</p><h2>Ce que je sais faire en data</h2><p class="sub">L'analyse de données et les tableaux de bord d'abord. L'IA vient en plus.</p></div></div>
  <div class="skills">
-  <div class="sk main"><h3>Analyse et tableaux de bord</h3><ul class="tools"><li>Power BI (certifié Microsoft)</li><li>Tableau</li><li>Excel</li><li>Indicateurs clés (KPI)</li><li>Data visualisation</li></ul></div>
-  <div class="sk main"><h3>Bases de données et programmation</h3><ul class="tools"><li>SQL</li><li>MySQL</li><li>PostgreSQL (pgAdmin)</li><li>Oracle</li><li>Snowflake</li><li>Supabase</li><li>Python (pandas)</li><li>AWS (S3)</li></ul></div>
-  <div class="sk"><h3>Automatisation</h3><ul class="tools"><li>Power Automate</li><li>Power Apps</li><li>Dynamics 365</li><li>Brevo</li><li>Resend</li></ul></div>
-  <div class="sk"><h3>En plus : IA</h3><ul class="tools"><li>Agents IA</li><li>Claude</li><li>Copilot</li><li>Google AI Studio (Gemini)</li></ul></div>
+  <div class="sk card top"><h3>Analyse et tableaux de bord</h3><ul class="tools"><li>Power BI (certifié Microsoft)</li><li>Tableau</li><li>Excel</li><li>Indicateurs clés (KPI)</li><li>Data visualisation</li></ul></div>
+  <div class="sk card top"><h3>Bases de données et programmation</h3><ul class="tools"><li>SQL</li><li>MySQL</li><li>PostgreSQL (pgAdmin)</li><li>Oracle</li><li>Snowflake</li><li>Supabase</li><li>Python (pandas)</li><li>AWS (S3)</li></ul></div>
+  <div class="sk card"><h3>Automatisation</h3><ul class="tools"><li>Power Automate</li><li>Power Apps</li><li>Dynamics 365</li><li>Brevo</li><li>Resend</li></ul></div>
+  <div class="sk card"><h3>En plus : IA</h3><ul class="tools"><li>Agents IA</li><li>Claude</li><li>Copilot</li><li>Google AI Studio (Gemini)</li></ul></div>
  </div>
  <p class="method">Méthode : Agile · Outils : GitHub, Vercel</p>
 </div></section>
 
-<section class="band" id="projets"><div class="wrap">
- <div class="head"><h2>Mes projets</h2><p>Pour chaque projet : le problème, ce que j'ai construit, les outils et le résultat.</p></div>
+<section id="projets" style="padding-top:0"><div class="wrap">
+ <div class="head"><div><p class="kicker">Mes projets</p><h2>Des preuves, pas des promesses</h2><p class="sub">Pour chaque projet : le problème, ce que j'ai construit, les outils et le résultat.</p></div></div>
 
- <article class="proj">
+ <article class="proj card">
   <div>
-   <p class="tag">Tableau de bord · Analyse des ventes et des stocks</p>
+   <div class="tags"><span class="pill r">Tableau de bord</span><span class="pill v">Ventes et stocks</span></div>
    <h3>Campus Café : suivre les ventes et les stocks d'un coup d'œil</h3>
    <dl>
     <div><dt>Le problème</dt><dd>Un café doit savoir chaque soir ce qui se vend, ce qui rapporte, et quels produits vont manquer.</dd></div>
@@ -167,14 +205,14 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
     <div><dt>Compétences</dt><dd><ul class="tools"><li>Indicateurs clés (KPI)</li><li>Data visualisation</li><li>Calculs de marge</li><li>Gestion de stock</li><li>HTML, CSS, JavaScript</li></ul></dd></div>
     <div class="res"><dt>Résultat</dt><dd>Chaque indicateur est défini clairement : recettes, contribution (recettes moins coûts directs), alerte quand le stock passe sous le seuil. Les chiffres sont calculés, jamais saisis à la main. Données fictives.</dd></div>
    </dl>
-   <div class="links"><a href="projets/campus-cafe.html">Ouvrir le tableau de bord</a></div>
+   <div class="links"><a class="btn main" href="projets/campus-cafe.html">Ouvrir le tableau de bord</a></div>
   </div>
   <img src="images/campus-cafe.png" alt="Capture du tableau de bord Campus Café" width="1280" height="910" loading="lazy">
  </article>
 
- <article class="proj">
+ <article class="proj card">
   <div>
-   <p class="tag">Data et IA · Projet personnel</p>
+   <div class="tags"><span class="pill i">Data et IA</span><span class="pill v">Projet personnel</span></div>
    <h3>Market Report : un rapport de marché en quelques minutes</h3>
    <dl>
     <div><dt>Le problème</dt><dd>Faire une étude de marché à l'export prend des jours : chercher les chiffres, faire les graphiques, écrire l'analyse.</dd></div>
@@ -182,10 +220,10 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
     <div><dt>Outils</dt><dd><ul class="tools"><li>Python</li><li>Flask</li><li>pandas</li><li>API UN Comtrade</li><li>API Banque mondiale</li><li>API Claude</li><li>matplotlib</li><li>WeasyPrint</li><li>openpyxl</li></ul></dd></div>
     <div class="res"><dt>Résultat</dt><dd>Le parcours complet marche de bout en bout : formulaire, vraies données, texte IA, graphiques, PDF et Excel. Si une source ne répond pas, le rapport se génère quand même.</dd></div>
    </dl>
-   <div class="links"><a href="https://market-report-app.onrender.com/">Voir le site</a></div>
+   <div class="links"><a class="btn line" href="https://market-report-app.onrender.com/">Voir le site</a></div>
   </div>
-  <div class="flow" aria-label="Les 5 critères du classement des pays">
-   <p class="flow-t">Comment je classe les pays</p>
+  <div class="panel" aria-label="Les 5 critères du classement des pays">
+   <p class="panel-t">Comment je classe les pays</p>
    <div class="crit">
     <div class="cr"><span>Taille du marché</span><div><i style="width:100%"></i></div><em>25 %</em></div>
     <div class="cr"><span>Croissance sur 5 ans</span><div><i style="width:80%"></i></div><em>20 %</em></div>
@@ -193,13 +231,13 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
     <div class="cr"><span>Santé économique (PIB)</span><div><i style="width:80%"></i></div><em>20 %</em></div>
     <div class="cr"><span>Dynamique récente</span><div><i style="width:60%"></i></div><em>15 %</em></div>
    </div>
-   <p class="flow-n">Sources publiques : UN Comtrade et Banque mondiale. Concurrence mesurée par l'indice HHI.</p>
+   <p class="panel-n">Sources publiques : UN Comtrade et Banque mondiale. Concurrence mesurée par l'indice HHI.</p>
   </div>
  </article>
 
- <article class="proj">
+ <article class="proj card">
   <div>
-   <p class="tag">Agent IA · Projet IA WEEK pour une vraie entreprise</p>
+   <div class="tags"><span class="pill o">Agent IA</span><span class="pill v">IA WEEK · vraie entreprise</span></div>
    <h3>Rebond : un agent qui relance les clients au bon moment</h3>
    <dl>
     <div><dt>Le problème</dt><dd>Beaucoup de clients ne rachètent pas l'année suivante. Souvent, personne ne les a relancés au bon moment.</dd></div>
@@ -207,10 +245,10 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
     <div><dt>Outils</dt><dd><ul class="tools"><li>Python</li><li>SQL</li><li>Supabase</li><li>Next.js</li><li>HubSpot API</li><li>Gmail</li><li>Resend</li><li>Vercel</li></ul></dd></div>
     <div class="res"><dt>Résultat</dt><dd>Un agent prêt à l'emploi : chaque raison du score est affichée, et l'humain décide toujours. 0 € d'outils par mois, 3 semaines pour démarrer.</dd></div>
    </dl>
-   <div class="links"><a href="https://biped-lemon.vercel.app/">Voir le site</a><a href="https://github.com/Yahya-Bello-147/biped">Voir le code sur GitHub</a></div>
+   <div class="links"><a class="btn line" href="https://biped-lemon.vercel.app/">Voir le site</a><a class="btn line" href="https://github.com/Yahya-Bello-147/biped">Voir le code sur GitHub</a></div>
   </div>
-  <div class="flow" aria-label="Le parcours de Rebond chaque semaine">
-   <p class="flow-t">Le parcours de Rebond, chaque semaine</p>
+  <div class="panel" aria-label="Le parcours de Rebond chaque semaine">
+   <p class="panel-t">Le parcours de Rebond, chaque semaine</p>
    <ol>
     <li><b>Il lit</b>Ventes et échanges HubSpot</li>
     <li><b>Il analyse</b>Score de risque par règles</li>
@@ -224,9 +262,9 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
   </div>
  </article>
 
- <article class="proj">
+ <article class="proj card">
   <div>
-   <p class="tag">Application web avec IA · Projet Vibe Coding, Master 2</p>
+   <div class="tags"><span class="pill v">Application web avec IA</span><span class="pill i">Vibe Coding · Master 2</span></div>
    <h3>CampusLink : trouver la bonne personne sur son campus</h3>
    <dl>
     <div><dt>Le problème</dt><dd>Les étudiants s'entraident sur un canal Teams. Les demandes se perdent, on ne sait pas qui sait faire quoi, et il faut montrer ses coordonnées à tout le monde.</dd></div>
@@ -234,34 +272,34 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
     <div><dt>Outils</dt><dd><ul class="tools"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Gemini</li><li>Claude Code</li><li>Brevo</li><li>Vercel</li></ul></dd></div>
     <div class="res"><dt>Résultat</dt><dd>En ligne depuis le 1er octobre 2026. 135 tests automatiques, 0 clé secrète dans le code, règles de sécurité protégées dans la base.</dd></div>
    </dl>
-   <div class="links"><a href="https://entraide-campus-eight.vercel.app/">Voir le site</a><a href="https://github.com/Yahya-Bello-147/entraide-campus">Voir le code sur GitHub</a></div>
+   <div class="links"><a class="btn line" href="https://entraide-campus-eight.vercel.app/">Voir le site</a><a class="btn line" href="https://github.com/Yahya-Bello-147/entraide-campus">Voir le code sur GitHub</a></div>
   </div>
   <img src="images/campuslink.png" alt="CampusLink : trouver, comprendre, protéger. 8 catégories, 6 campus ESP" width="1200" height="675" loading="lazy">
  </article>
 
- <article class="proj">
+ <article class="proj card">
   <div>
-   <p class="tag">Power BI · Nidec Power / Leroy-Somer</p>
+   <div class="tags"><span class="pill r">Power BI</span><span class="pill v">Nidec Power / Leroy-Somer</span></div>
    <h3>Automatisation des rapports Power BI</h3>
    <dl>
     <div><dt>Le problème</dt><dd>L'équipe Marketing Stratégique a besoin de chiffres marché et de prévisions fiables, sans refaire les rapports à la main.</dd></div>
     <div><dt>Ce que j'ai construit</dt><dd>Des rapports Power BI automatisés, des projets d'analyse de marché et de prévision.</dd></div>
     <div><dt>Outils</dt><dd><ul class="tools"><li>Power BI</li><li>Power Automate</li><li>Excel</li><li>SQL</li></ul></dd></div>
-       </dl>
+   </dl>
   </div>
   <div class="noimg"><div><strong>Projet en entreprise</strong>Les données sont confidentielles : pas de capture publique.</div></div>
  </article>
 </div></section>
 
-<section class="band alt" id="parcours"><div class="wrap">
- <div class="head"><h2>Mon parcours</h2></div>
+<section id="parcours" style="padding-top:0"><div class="wrap">
+ <div class="head"><div><p class="kicker">Mon parcours</p><h2>D'où je viens</h2></div></div>
  <div class="cols">
-  <div><h3>Expérience</h3><ul class="line">
+  <div class="card"><h3>Expérience</h3><ul class="tl">
    <li><b>Data Analyst · Nidec Power / Leroy-Somer</b><span>Angoulême · depuis septembre 2025 · Marketing Stratégique</span></li>
    <li><b>Data Analyst · NTT Data Ltd</b></li>
    <li><b>Data Analyst · Consolidated Service</b></li>
   </ul></div>
-  <div><h3>Formation</h3><ul class="line">
+  <div class="card"><h3>Formation</h3><ul class="tl">
    <li><b>Master Data Marketing · ESD Bordeaux</b><span>Bordeaux</span></li>
    <li><b>M1 Data Science · Université de Caen Normandie</b><span>Caen</span></li>
    <li><b>Licence informatique et ingénierie</b><span>Bangladesh</span></li>
@@ -269,14 +307,24 @@ footer small{display:block;margin-top:40px;color:#8a949c;font-size:13px}
  </div>
 </div></section>
 
+<footer id="contact">
+ <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 10l18 62h64l-52 38 20 62-50-38-50 38 20-62-52-38h64z" fill="#ffd166"/></svg>
+ <div class="wrap">
+  <h2>Travaillons ensemble.</h2>
+  <p>Je cherche un CDI de Data Analyst ou Power BI Developer à partir de septembre 2027, avec une mobilité nationale et internationale. Permis B.</p>
+  <p class="mail">yahyabello321@gmail.com</p>
+  <div class="btns"><a class="btn main" href="mailto:yahyabello321@gmail.com">M'écrire</a><a class="btn line" href="https://www.linkedin.com/in/yahya-bello-">LinkedIn</a><a class="btn line" href="https://github.com/Yahya-Bello-147">GitHub</a></div>
+  <small>© 2026 Yahya Bello</small>
+ </div>
+</footer>
 
-
-<footer class="band" id="contact"><div class="wrap">
- <h2>Travaillons ensemble.</h2>
- <p>Je cherche un CDI de Data Analyst ou Power BI Developer à partir de septembre 2027, avec une mobilité nationale et internationale. Permis B.</p>
- <p class="mail">yahyabello321@gmail.com</p>
- <div class="btns"><a class="btn main" href="mailto:yahyabello321@gmail.com">M'écrire</a><a class="btn" href="https://www.linkedin.com/in/yahya-bello-">LinkedIn</a><a class="btn" href="https://github.com/Yahya-Bello-147">GitHub</a></div>
- <small>© 2026 Yahya Bello</small>
-</div></footer>
+<script>
+{
+ const words1=["Power BI","SQL","Python","Tableau","Excel","Snowflake","Power Automate","PostgreSQL","Data visualisation"];
+ const words2=["Data Analyst","Power BI Developer","CDI dès septembre 2027","Mobilité nationale et internationale","Certifié Microsoft Power BI"];
+ const fill=(sel,w)=>{document.querySelector(sel).innerHTML=[...w,...w].map(x=>`<span>${x}</span>`).join('')};
+ fill('.r1 .rb',words1);fill('.r2 .rb',words2);
+}
+</script>
 </body>
 </html>
