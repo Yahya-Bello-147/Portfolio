@@ -4,20 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yahya Bello · Data Analyst</title>
-<meta name="claude:search" content="Portfolio de Data Analyst et Power BI Developer : grand titre d'accueil, chiffres clés, compétences en cartes et cinq projets détaillés (tableau de bord, rapport de marché, agent IA, application web). Style pêche, violet et rose avec des cartes blanches qui flottent. Aussi : CV en ligne, site personnel.">
+<meta name="claude:search" content="Portfolio de Data Analyst et Power BI Developer : grand titre d'accueil, chiffres clés, compétences en cartes et cinq projets détaillés (tableau de bord, rapport de marché, agent IA, application web). Style blanc cassé, noir et jaune avec des cartes blanches qui flottent. Aussi : CV en ligne, site personnel.">
 <meta name="description" content="Yahya Bello, Data Analyst et Power BI Developer. Disponible en CDI dès septembre 2027, avec une mobilité nationale et internationale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Style repris de CampusLink : fond pêche, cartes blanches qui flottent, violet, boutons roses, titres indigo, or. */
-/* Palettes : chaque palette ne change que les couleurs, la mise en page reste la même. */
-:root{color-scheme:light;--on-accent:#fff;--on-ribbon:#fff;--on-main:#fff;--or-ink:#7a5a00;
- --bg:#fdeee6;--card:#fff;--ink:#2d2838;--soft:#6b6577;--line:#eadfe6;--main:#8e66b8;--accent:#ef476f;--title:#4f5fb0;--or:#ffd166;--tint:#f6eef8;--glow:#f3e3fb;--ribbon:#2d2838;--ribbon2:#8e66b8;--shadow:#3f226e}
-:root[data-palette=bleu]{--bg:#eaf2fc;--ink:#13213a;--soft:#56637a;--line:#d6e2f1;--main:#2563eb;--accent:#ff7a1a;--title:#1e3a8a;--or:#ffc83d;--tint:#eef4ff;--glow:#d3e4fb;--ribbon:#13213a;--ribbon2:#2563eb;--shadow:#1e3a8a}
-:root[data-palette=menthe]{--bg:#e6f4ef;--ink:#10302a;--soft:#4e6c66;--line:#d0e7df;--main:#0f766e;--accent:#ff6b4a;--title:#115e59;--or:#ffd166;--tint:#ecf7f3;--glow:#c9ecdf;--ribbon:#10302a;--ribbon2:#0f766e;--shadow:#0b4f49}
-:root[data-palette=jaune]{--bg:#f5f4ef;--ink:#1b1b1f;--soft:#5d5d64;--line:#e4e1d7;--main:#1b1b1f;--accent:#f2c811;--on-accent:#1b1b1f;--title:#1b1b1f;--or:#f2c811;--tint:#f3f1e8;--glow:#fbf0bf;--ribbon:#f2c811;--on-ribbon:#1b1b1f;--star:#1b1b1f;--ribbon2:#1b1b1f;--shadow:#1b1b1f}
-:root[data-palette=nuit]{color-scheme:dark;--or-ink:#ffd166;--bg:#12112a;--card:#1e1c3e;--ink:#f2f0ff;--soft:#aeaad4;--line:#302d5c;--main:#6d5dfc;--accent:#22d3ee;--on-accent:#062a33;--title:#c9c2ff;--or:#ffd166;--tint:#27254f;--glow:#2b2266;--ribbon:#22d3ee;--on-ribbon:#062a33;--star:#062a33;--ribbon2:#6d5dfc;--shadow:#000}
+/* Mise en page reprise de CampusLink : cartes blanches qui flottent, bandes qui défilent. */
+/* Couleurs : blanc cassé, noir et jaune Power BI (choix de YAHYA, 24/12). */
+:root{color-scheme:light;--on-main:#fff;--or-ink:#7a5a00;--card:#fff;--bg:#f5f4ef;--ink:#1b1b1f;--soft:#5d5d64;--line:#e4e1d7;--main:#1b1b1f;--accent:#f2c811;--on-accent:#1b1b1f;--title:#1b1b1f;--or:#f2c811;--tint:#f3f1e8;--glow:#fbf0bf;--ribbon:#f2c811;--on-ribbon:#1b1b1f;--star:#1b1b1f;--ribbon2:#1b1b1f;--shadow:#1b1b1f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -83,8 +78,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .r1{background:var(--ribbon);color:var(--on-ribbon);transform:rotate(-2deg);padding:14px 0;font-size:clamp(20px,2.6vw,28px);margin:0 -30px}
 .r2{background:var(--ribbon2);color:var(--on-main);transform:rotate(1.5deg);padding:10px 0;margin:12px -30px 0;font-size:clamp(16px,2vw,20px)}
 .r2 .rb span::after{content:"●";color:var(--or)}
-:root[data-palette=jaune] .pill.r{color:var(--ink)}
-:root[data-palette=jaune] .hero h1 em{background:linear-gradient(transparent 60%,var(--or) 60%);color:var(--ink);-webkit-background-clip:border-box;background-clip:border-box}
+.pill.r{color:var(--ink)}
+.hero h1 em{background:linear-gradient(transparent 60%,var(--or) 60%);color:var(--ink);-webkit-background-clip:border-box;background-clip:border-box}
 /* compétences */
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .sk{padding:22px}
@@ -144,12 +139,6 @@ footer svg{position:absolute;right:-40px;top:-30px;width:360px;opacity:.25;point
  .scene{height:auto;perspective:none}.blob,.fl.a,.fl.b{display:none}.fl.shot{position:static;transform:none;width:100%;animation:none}}
 @media(max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}.panel ol{grid-template-columns:minmax(0,1fr)}.cr{grid-template-columns:minmax(0,1fr) 3em}.cr span{grid-column:1/-1}.who small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* MAQUETTE SEULEMENT : sélecteur de palette (à retirer à la mise en ligne) */
-.picker{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;color:#222;border-radius:999px;padding:6px;box-shadow:0 12px 34px rgb(0 0 0/.22);max-width:calc(100vw - 24px)}
-.picker button{display:flex;align-items:center;gap:8px;min-height:44px;border:0;border-radius:999px;padding:0 14px;background:transparent;font:700 14px "Plus Jakarta Sans",sans-serif;color:#222;cursor:pointer}
-.picker button i{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.15)}
-.picker button[aria-pressed=true]{background:#222;color:#fff}
-@media(max-width:600px){.picker button span{display:none}.picker button{padding:0 12px}}
 </style>
 </head>
 <body>
@@ -247,7 +236,7 @@ footer svg{position:absolute;right:-40px;top:-30px;width:360px;opacity:.25;point
 
  <article class="proj card">
   <div>
-   <div class="tags"><span class="pill o">Agent IA</span><span class="pill v">IA WEEK · vraie entreprise</span></div>
+   <div class="tags"><span class="pill o">Agent IA</span><span class="pill v">Pour une vraie entreprise</span></div>
    <h3>Rebond : un agent qui relance les clients au bon moment</h3>
    <dl>
     <div><dt>Le problème</dt><dd>Beaucoup de clients ne rachètent pas l'année suivante. Souvent, personne ne les a relancés au bon moment.</dd></div>
@@ -274,7 +263,7 @@ footer svg{position:absolute;right:-40px;top:-30px;width:360px;opacity:.25;point
 
  <article class="proj card">
   <div>
-   <div class="tags"><span class="pill v">Application web avec IA</span><span class="pill i">Vibe Coding · Master 2</span></div>
+   <div class="tags"><span class="pill v">Application web avec IA</span><span class="pill i">Projet de Master 2</span></div>
    <h3>CampusLink : trouver la bonne personne sur son campus</h3>
    <dl>
     <div><dt>Le problème</dt><dd>Les étudiants s'entraident sur un canal Teams. Les demandes se perdent, on ne sait pas qui sait faire quoi, et il faut montrer ses coordonnées à tout le monde.</dd></div>
@@ -334,21 +323,6 @@ footer svg{position:absolute;right:-40px;top:-30px;width:360px;opacity:.25;point
  const words2=["Data Analyst","Power BI Developer","CDI dès septembre 2027","Mobilité nationale et internationale","Certifié Microsoft Power BI"];
  const fill=(sel,w)=>{document.querySelector(sel).innerHTML=[...w,...w].map(x=>`<span>${x}</span>`).join('')};
  fill('.r1 .rb',words1);fill('.r2 .rb',words2);
-}
-</script>
-<div class="picker" role="group" aria-label="Choisir une palette">
- <button data-p="" aria-pressed="true"><i style="background:linear-gradient(135deg,#fdeee6 50%,#8e66b8 50%)"></i><span>Actuelle</span></button>
- <button data-p="bleu" aria-pressed="false"><i style="background:linear-gradient(135deg,#eaf2fc 50%,#2563eb 50%)"></i><span>1 · Bleu</span></button>
- <button data-p="menthe" aria-pressed="false"><i style="background:linear-gradient(135deg,#e6f4ef 50%,#0f766e 50%)"></i><span>2 · Menthe</span></button>
- <button data-p="jaune" aria-pressed="false"><i style="background:linear-gradient(135deg,#f2c811 50%,#1b1b1f 50%)"></i><span>3 · Jaune Power BI</span></button>
- <button data-p="nuit" aria-pressed="false"><i style="background:linear-gradient(135deg,#12112a 50%,#22d3ee 50%)"></i><span>4 · Nuit</span></button>
-</div>
-<script>
-{
- const btns=[...document.querySelectorAll('.picker button')];
- const set=p=>{if(p)document.documentElement.dataset.palette=p;else delete document.documentElement.dataset.palette;btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===p)))};
- btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.p)));
- const h=location.hash.slice(1);if(btns.some(b=>b.dataset.p===h&&h))set(h);
 }
 </script>
 </body>
